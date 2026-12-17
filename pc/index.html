@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<!-- dir="ltr" مقصود: Flutter يرسم الصفحة من اليمين إلى اليسار بنفسه. لو كان dir="rtl" هنا
+     لانزاحت طبقة «الدلالات» (التي تقرؤها برامج قراءة الشاشة وأدوات الفحص الآليّ) شاشةً كاملة
+     إلى اليمين، فتصير أزرارها خارج الصفحة ولا تستجيب للنقر (ظهر في فحص TestSprite، 12/12/2026). -->
+<head>
+  <!-- يستبدله flutter build بقيمة ‎--base-href‎ (مثلاً /pc/ حين تُنشر تحت الموقع) -->
+  <base href="/pc/">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="الدفتر للمتاجر: نقطة بيع على الحاسوب بقارئ الباركود، موصولة بدفترك وبتطبيق هاتفك.">
+  <meta name="theme-color" content="#2563EB">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="الدفتر للمتاجر">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>الدفتر للمتاجر</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #F1F5F9; }
+    #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+            font-family: "Segoe UI", Tahoma, "Geeza Pro", sans-serif; color: #475569; }
+    #boot img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 10px 30px rgba(37, 99, 235, .25); }
+    #boot b { font-size: 22px; color: #0F172A; }
+    #boot .bar { width: 180px; height: 5px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
+    #boot .bar i { display: block; width: 40%; height: 100%; background: #2563EB; border-radius: 99px; animation: go 1.1s ease-in-out infinite; }
+    @keyframes go { 0% { transform: translateX(160%); } 100% { transform: translateX(-260%); } }
+  </style>
+</head>
+<body>
+  <!-- شاشة الانتظار حتى يرسم التطبيق أوّل إطار (التحميل الأوّل أثقل، وبعده من ذاكرة المتصفّح) -->
+  <div id="boot">
+    <img src="icons/Icon-192.png" alt="">
+    <b>الدفتر للمتاجر</b>
+    <div class="bar"><i></i></div>
+    <span id="boot-text">جارٍ الفتح…</span>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var b = document.getElementById('boot');
+      if (b) b.remove();
+    });
+
+    // ── تحديث الصفحة وحدها حين تُنشر نسخة جديدة ──────────────────────────
+    // الصفحة تُحفظ في المتصفّح لتفتح بلا إنترنت، فكانت النسخة القديمة تبقى
+    // تعمل بعد نشر الجديدة ولا يذهب بها إلّا «تحديث قسريّ» (Ctrl+Shift+R)،
+    // وصاحب المتجر لا يعرفه. الصفحة تسأل الخادم عن رقم آخر بناء
+    // (pc_build.json يكتبه سكربت البناء)، وإن خالف رقمها تفعل هي ما يفعله
+    // التحديث القسريّ. المنطق في lib/pc/pc_update.dart، وهنا ما يلمس المتصفّح.
+    // هذا الملفّ يُجلب من الخادم أوّلاً (لا من المحفوظ)، فتعديله يصل كلّ نسخة.
+    (function () {
+      var TRY_KEY = 'daftar_pc_update_try';
+      var FLAG = 'daftar_pc_updating';
+      try {
+        if (sessionStorage.getItem(FLAG) === '1') {
+          sessionStorage.removeItem(FLAG);
+          var t = document.getElementById('boot-text');
+          if (t) t.textContent = 'جارٍ تحديث الدفتر…';
+        }
+      } catch (e) {}
+
+      async function latest() {
+        try {
+          // عنوان فريد وبلا ذاكرة: لا المتصفّح ولا الصفحة المحفوظة يجيبان عنه
+          var r = await fetch('pc_build.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!r.ok) return null;
+          var j = await r.json();
+          return j && typeof j.build === 'string' && j.build ? j.build : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // ينتظر حتى يعمل «حافظ الصفحة» الجديد (نُزّلت ملفّاته الأساسيّة وصار هو
+      // من يخدم الصفحة). يرمي إن فشل التنزيل أو طال.
+      function activated(reg, ver, ms) {
+        return new Promise(function (ok, no) {
+          var w = reg.installing || reg.waiting;
+          if (!w) {
+            if (reg.active && reg.active.scriptURL.indexOf('v=' + ver) >= 0) return ok();
+            return no(new Error('no worker'));
+          }
+          if (w.state === 'activated') return ok();
+          var timer = setTimeout(function () { no(new Error('timeout')); }, ms);
+          w.addEventListener('statechange', function () {
+            if (w.state === 'activated') { clearTimeout(timer); ok(); }
+            else if (w.state === 'redundant') { clearTimeout(timer); no(new Error('redundant')); }
+          });
+        });
+      }
+
+      window.daftarPcUpdate = {
+        latest: latest,
+
+        // يجهّز البناء [stamp] بلا أن يمسّ الصفحة العاملة ولا ما حُفظ منها:
+        //   'ready'      ← نُزّل وحُفظ في المتصفّح، وإعادة الصفحة تفتحه.
+        //   'ready-hard' ← الخادم يوزّعه، ويُفتح بمسح المحفوظ (finish(true)).
+        //   'stale'      ← رقم البناء نُشر لكنّ ملفّ الصفحة لم يصل بعد (خادم
+        //                  الملفّات يوزّع القديم دقائق): لا شيء يُعاد.
+        //   'offline'    ← الخادم لا يُوصَل الآن.
+        // [hard]: محاولة سابقة لم توصل ← الطريق الثاني مباشرة.
+        // التحقّق: رقم البناء مكتوب داخل main.dart.js نفسه، فلا تُعاد الصفحة
+        // إلّا والملفّ الذي ستفتحه يحمل الرقم الجديد — فلا تدور على نفسها.
+        prepare: async function (stamp, hard) {
+          var boot;
+          try {
+            var r = await fetch('flutter_bootstrap.js?t=' + Date.now(), { cache: 'no-store' });
+            if (!r.ok) return 'offline';
+            boot = await r.text();
+          } catch (e) {
+            return 'offline';
+          }
+          var m = /serviceWorkerVersion:\s*"([^"]+)"/.exec(boot);
+          var sw = navigator.serviceWorker;
+          if (!hard && m && sw) {
+            try {
+              // الطريق الأوّل: حافظ الصفحة ينزّل الملفّات المتغيّرة فقط، ويبقى
+              // القديم يعمل حتى يكتمل الجديد (فالصفحة تفتح بلا إنترنت دائماً)
+              var reg = await sw.register('flutter_service_worker.js?v=' + m[1]);
+              await activated(reg, m[1], 240000);
+              var c = await fetch('main.dart.js');
+              var t = await c.text();
+              return t.indexOf(stamp) >= 0 ? 'ready' : 'stale';
+            } catch (e) { /* إلى الطريق الثاني */ }
+          }
+          try {
+            // عنوان فريد: من الخادم نفسه، لا من المحفوظ
+            var n = await fetch('main.dart.js?t=' + Date.now(), { cache: 'no-store' });
+            if (!n.ok) return 'offline';
+            var txt = await n.text();
+            return txt.indexOf(stamp) >= 0 ? 'ready-hard' : 'stale';
+          } catch (e) {
+            return 'offline';
+          }
+        },
+
+        // يعيد الصفحة لتفتح البناء المجهَّز. [hard]: ما يفعله «التحديث
+        // القسريّ» — يُمسح ما حُفظ من الصفحة ويُجلب من الخادم.
+        finish: async function (hard) {
+          try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+          if (hard) {
+            try {
+              if (window.caches) {
+                var keys = await caches.keys();
+                await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+              }
+              if (navigator.serviceWorker) {
+                var regs = await navigator.serviceWorker.getRegistrations();
+                await Promise.all(regs.map(function (r) { return r.unregister(); }));
+              }
+              await Promise.all(['./', 'index.html', 'flutter_bootstrap.js', 'main.dart.js'].map(function (u) {
+                return fetch(u, { cache: 'reload' }).catch(function () {});
+              }));
+            } catch (e) {}
+          }
+          location.reload();
+        },
+
+        // شاشة الانتظار تقول «جارٍ تحديث الدفتر…» (التحديث عند الفتح)
+        splash: function () {
+          var t = document.getElementById('boot-text');
+          if (t) t.textContent = 'جارٍ تحديث الدفتر…';
+        },
+        lastTry: function () {
+          try { return localStorage.getItem(TRY_KEY); } catch (e) { return null; }
+        },
+        markTry: function (v) {
+          try { localStorage.setItem(TRY_KEY, v); } catch (e) {}
+        },
+        clearTry: function () {
+          try { localStorage.removeItem(TRY_KEY); } catch (e) {}
+        }
+      };
+
+      // الصفحة نفسها («/») تُحفظ في المتصفّح بعد أن يعمل حافظ الصفحة: كانت لا
+      // تُحفظ إلّا في الفتحة الثانية، فمن فتح مرّة واحدة ثمّ انقطع الإنترنت
+      // لا تفتح له. وكذلك بعد تحديثٍ بالطريق الثاني.
+      if (navigator.serviceWorker) {
+        navigator.serviceWorker.ready.then(function () {
+          setTimeout(function () {
+            if (navigator.serviceWorker.controller) fetch('./').catch(function () {});
+          }, 3000);
+        }).catch(function () {});
+      }
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
