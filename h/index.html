@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  صفحة حساب الزبون من رابط المحل:  https://<الموقع>/h/#<سرّ القراءة>.<الختم>
+  ─────────────────────────────────────────────────────────────────────
+  • السرّ بعد # فلا يصل إلى خادم الموقع أبداً؛ الصفحة ترسله في جسم POST
+    إلى دالّتَي Supabase: link_page (الاسمان فقط) و link_page_open (بعد
+    كبسة «اعرض حسابي»: الرصيد والعمليّات بلا ملاحظات).
+  • لا خطوط ولا سكربتات ولا تحليلات من طرف ثالث. GitHub Pages لا يسمح
+    بترويسات مخصّصة، فالبدائل هنا بوسوم meta، والترويسات الحقيقيّة
+    (no-store, no-referrer, noindex) على ردّ الدالّة نفسها.
+  • معاينة الرابط في واتساب عامّة للجميع: بلا اسم ولا مبلغ.
+  • المرجع: docs/reports/ربط الزبون بالباركود والرابط.md
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://rpubguebobjdtudwyoky.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2563EB">
+<title>الدفتر · صفحة حسابك</title>
+<meta name="description" content="صفحة حسابك عند المتجر، من تطبيق الدفتر.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الدفتر">
+<meta property="og:title" content="الدفتر · صفحة حسابك">
+<meta property="og:description" content="اضغط لعرض حسابك عند المتجر.">
+<meta property="og:url" content="https://aldaftar-app.github.io/h/">
+<meta property="og:image" content="https://aldaftar-app.github.io/h/og.png">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+<!-- أيقونة الآيفون واسمها لمّا الزبون يحطّ الصفحة عالشاشة الرئيسية (الاسم
+     بيصير اسم المحل بعد ما ينفتح الحساب). بلا manifest عمداً: start_url
+     ممكن يفتح /h/ بلا السرّ بدل الرابط الكامل. -->
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="الدفتر">
+<link rel="stylesheet" href="h.css">
+<script src="h.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand"><img src="../images/favicon-32.png" alt="" width="20" height="20"><span>الدفتر</span></header>
+
+  <!-- لحظة التحميل -->
+  <section id="s-load" class="card center" aria-live="polite">
+    <div class="spin" aria-hidden="true"></div>
+    <p class="muted">لحظة…</p>
+  </section>
+
+  <!-- ١) الاسمان أوّلاً — المبلغ بعد الكبسة (هاتف العائلة، ومعاينات الروابط) -->
+  <section id="s-hello" class="card center" hidden>
+    <div id="h-av" class="avatar big" aria-hidden="true"></div>
+    <h1>مرحباً <span id="h-name"></span></h1>
+    <p class="lead">هذه صفحتك من دفتر <strong id="h-shop"></strong></p>
+    <button id="b-show" class="btn primary" type="button">اعرض حسابي</button>
+    <p id="h-err" class="err" role="alert" hidden>تعذّر الاتصال. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+    <p class="muted small">لا تطلب منك كلمة مرور ولا أي مبلغ.</p>
+  </section>
+
+  <!-- ٢) الحساب -->
+  <section id="s-acct" hidden>
+    <div class="card">
+      <div class="shop">
+        <div id="a-av" class="avatar" aria-hidden="true"></div>
+        <div class="shop-txt">
+          <strong id="a-shop"></strong>
+          <span class="muted small">حساب: <span id="a-name"></span></span>
+        </div>
+      </div>
+      <div id="a-bal" class="bal">
+        <div id="a-bal-label" class="bal-label"></div>
+        <div id="a-bal-amt" class="bal-amt"></div>
+      </div>
+      <p id="a-upd" class="muted small center"></p>
+    </div>
+
+    <div class="card">
+      <h2>العمليات</h2>
+      <ul id="a-list" class="list"></ul>
+      <p id="a-empty" class="muted" hidden>لا توجد عمليات بعد.</p>
+      <button id="b-more" class="btn link" type="button" hidden>اعرض الأقدم</button>
+      <p id="a-older" class="muted small" hidden></p>
+    </div>
+
+    <div class="actions">
+      <a id="l-dl" class="btn primary" href="/#download">نزّل التطبيق ليصلك إشعار بكل دين</a>
+      <!-- الآيفون: ما في تنزيل من الموقع، فالصفحة نفسها بتصير أيقونة عالشاشة -->
+      <div id="l-ios" class="howto" hidden>
+        <strong>أضف حسابك إلى الشاشة الرئيسية</strong>
+        <p class="muted small">لتفتحه لاحقاً بضغطة واحدة، مثل التطبيق:</p>
+        <ol>
+          <li>اضغط زرّ المشاركة <svg class="share" viewBox="0 0 24 24" width="20" height="20" aria-label="زرّ المشاركة"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> في المتصفح.</li>
+          <li>اختر «إضافة إلى الشاشة الرئيسية».<span class="en" dir="ltr">Add to Home Screen</span></li>
+          <li>اضغط «إضافة».</li>
+        </ol>
+        <p class="muted small">لم تجد الخيار؟ افتح الصفحة في Safari ثم حاول مرة أخرى.</p>
+        <!-- الرابط بيخلص (30 يوم بلا إيصال، وبالأكتر 120 يوم)، والأيقونة ما بتعرف
+             بالرابط الجديد: لازم الزبون يعرف شو يعمل بدل ما يحسب الحساب انمسح -->
+        <p class="muted small">إذا توقّفت الأيقونة عن فتح حسابك، فافتح آخر رابط أرسله إليك المتجر وأضفه من جديد.</p>
+      </div>
+      <a id="l-app" class="btn outline" href="/#download" hidden>لديّ التطبيق، افتح حسابي فيه</a>
+      <a id="l-wa" class="btn wa" href="/" rel="noopener noreferrer" hidden>راسل المتجر عبر واتساب</a>
+    </div>
+    <p class="note">هذا الرابط لك وحدك. كل مَن يملكه يستطيع رؤية هذا الحساب، فلا ترسله إلى أحد.</p>
+    <!-- دعوة هادية لصاحب متجر بين الزبائن: كلّ زبون بيفتح هالصفحة، وقسم منهم
+         عندهم محلّات. «شهر مجاني» صحيحة اليوم (تجربة شهر) ولو صار في مجاني دائم -->
+    <p class="invite">هل أنت صاحب متجر؟ <a href="/">نظّم ديون زبائنك بتطبيق الدفتر</a> — الشهر الأول مجاني.</p>
+  </section>
+
+  <!-- ٣) رابط ميّت: منتهي، موقوف، مبدَّل، أو غلط — نفس الرسالة، بلا اسم المحل -->
+  <section id="s-dead" class="card center" hidden>
+    <svg class="ico" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16"/></svg>
+    <h1>هذا الرابط لم يعد صالحاً</h1>
+    <p class="muted">إذا وصلك من متجر، فاطلب منه رابطاً جديداً.</p>
+  </section>
+
+  <!-- ٤) ما في نت أو الخادم ما ردّ — مو «رابط ميّت» -->
+  <section id="s-net" class="card center" hidden>
+    <svg class="ico" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M4 4l16 16"/></svg>
+    <h1>تعذّر الاتصال</h1>
+    <p class="muted">تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+    <button id="b-retry" class="btn primary" type="button">إعادة المحاولة</button>
+  </section>
+
+  <noscript><section class="card center"><p>هذه الصفحة تحتاج إلى متصفّح يدعم JavaScript.</p></section></noscript>
+</main>
+</body>
+</html>

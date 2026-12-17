@@ -1,0 +1,92 @@
+/* صفحة حساب الزبون — خفيفة عمداً: خطّ الجهاز، بلا صور غير الأيقونة. */
+:root {
+  --bg: #F1F5F9; --card: #FFFFFF; --text: #0F172A; --muted: #64748B; --line: #E2E8F0;
+  --blue: #2563EB; --blue-d: #1D4ED8; --chip: #EFF6FF;
+  --red: #DC2626; --green: #15803D; --wa: #128C4B; --off: #E2E8F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0B1220; --card: #131C2E; --text: #E2E8F0; --muted: #94A3B8; --line: #22304A;
+    --blue: #3B82F6; --blue-d: #93C5FD; --chip: #1E293B;
+    --red: #F87171; --green: #4ADE80; --wa: #34D399; --off: #22304A;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif;
+}
+.wrap { max-width: 460px; margin: 0 auto; padding: 8px 16px 32px; }
+.brand { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 0 12px;
+         color: var(--muted); font-weight: 700; font-size: 14px; }
+.brand img { border-radius: 5px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 12px; }
+.center { text-align: center; }
+h1 { font-size: 22px; line-height: 1.4; margin: 6px 0 4px; }
+h2 { font-size: 16px; margin: 0 0 6px; }
+p { margin: 0 0 8px; }
+.lead { margin: 0 0 18px; color: var(--muted); }
+.lead strong { display: block; color: var(--text); font-size: 20px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.err { color: var(--red); font-size: 14px; margin: 10px 0 0; }
+.ico { color: var(--muted); margin: 4px auto 6px; display: block; }
+
+.avatar { width: 44px; height: 44px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+          background: var(--chip); color: var(--blue); font-weight: 800; font-size: 20px; }
+.avatar.big { width: 64px; height: 64px; font-size: 28px; margin: 4px auto 8px; }
+
+.btn { display: block; width: 100%; min-height: 52px; margin-top: 10px; padding: 13px 16px; border-radius: 14px;
+       border: 2px solid transparent; font: inherit; font-size: 17px; font-weight: 700; line-height: 1.4;
+       text-align: center; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.btn.primary { background: var(--blue); color: #FFFFFF; }
+.btn.outline { background: transparent; color: var(--blue); border-color: var(--blue); }
+.btn.wa { background: transparent; color: var(--wa); border-color: var(--wa); }
+.btn.disabled { background: var(--off); color: var(--muted); cursor: default; }
+.btn.link { background: none; min-height: 44px; margin-top: 4px; color: var(--blue); font-size: 15px; }
+.btn:disabled { opacity: .7; cursor: default; }
+.btn:focus-visible { outline: 3px solid var(--blue-d); outline-offset: 2px; }
+.actions { margin: 4px 0 0; }
+.howto { margin-top: 10px; padding: 16px; border: 2px solid var(--blue); border-radius: 14px; background: var(--card); }
+.howto strong { display: block; font-size: 17px; color: var(--blue); }
+.howto ol { margin: 6px 0 8px; padding-inline-start: 22px; }
+.howto li { margin: 6px 0; }
+.howto .share { vertical-align: -4px; color: var(--blue); }
+/* اسم الخيار بالإنكليزي لمين جوّاله بالإنكليزي: سطر لحاله تحت العربي */
+.howto .en { display: block; text-align: right; color: var(--muted); font-size: 13px; }
+
+.shop { display: flex; align-items: center; gap: 12px; }
+.shop-txt { display: flex; flex-direction: column; min-width: 0; }
+.shop-txt strong { font-size: 17px; overflow-wrap: anywhere; }
+.bal { margin: 18px 0 4px; text-align: center; }
+.bal-label { color: var(--muted); font-weight: 700; }
+.bal-amt { font-size: 34px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.bal.owe .bal-amt { color: var(--red); }
+.bal.credit .bal-amt { color: var(--green); }
+.bal.zero .bal-amt { color: var(--green); font-size: 22px; }
+
+/* الرقم يُعزل باتّجاه LTR، والعملة بعده (في RTL تقع يساره) */
+.n { direction: ltr; unicode-bidi: isolate; }
+.cur { font-size: .62em; font-weight: 700; margin-inline-start: 6px; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.k { font-weight: 700; }
+.k.debt { color: var(--red); }
+.k.payment { color: var(--green); }
+.k.cancel { color: var(--muted); }
+.d { display: block; font-size: 13px; color: var(--muted); }
+.amt { font-weight: 800; white-space: nowrap; }
+.note { text-align: center; color: var(--muted); font-size: 13px; margin: 16px 8px 0; }
+
+.spin { width: 28px; height: 28px; margin: 8px auto; border: 3px solid var(--line); border-top-color: var(--blue);
+        border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+.nojs #s-load { display: none; }
+/* دعوة صاحب المتجر: سطر هادي بآخر الصفحة، ما بيزاحم حساب الزبون */
+.invite{margin:18px 8px 8px;text-align:center;font-size:14px;line-height:1.7;color:var(--muted)}
+.invite a{color:var(--blue);font-weight:700;text-decoration:underline}

@@ -443,6 +443,23 @@ th[data-k]{cursor:pointer;user-select:none;transition:color .15s} th[data-k]:hov
 @media (max-width:560px){.g4{grid-template-columns:1fr 1fr}.kpi .v{font-size:24px}.alerts{grid-template-columns:1fr}.abar{grid-template-columns:96px 1fr auto}
   .soon{grid-template-columns:1fr}.drawer .kv{grid-template-columns:1fr 1fr!important}.hcard{flex-direction:column;align-items:stretch}.rings{margin:auto}
   .strip{grid-template-columns:1fr 1fr}}
+/* ═══ أكواد الاشتراك: الأكواد المولَّدة تُعرض مرّة واحدة، وتُطبع بطاقات تُقصّ ═══ */
+.cd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.cd-cell{border:1px dashed var(--line2);border-radius:12px;padding:10px 12px;text-align:center;background:var(--card2);break-inside:avoid}
+.cd-cell b{display:block;font-size:17px;font-weight:700;letter-spacing:.06em;margin:3px 0;user-select:all}
+.cd-cell small{display:block;color:var(--muted);font-size:11.5px}
+.cd-code{font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.cd-rules{font-size:13px;line-height:1.95;color:var(--text2);padding-inline-start:18px}
+@media print{
+  body.cd-print{background:#fff!important}
+  body.cd-print::before,body.cd-print aside,body.cd-print .topbar,body.cd-print #toasts,body.cd-print .modal,body.cd-print .drawer,
+  body.cd-print .overlay,body.cd-print .demo-flag,body.cd-print .no-print,body.cd-print #view>:not(#cdOut){display:none!important}
+  body.cd-print main{margin:0!important;padding:0!important}
+  body.cd-print .card{border:0!important;box-shadow:none!important;background:#fff!important;padding:0!important;margin:0!important;overflow:visible!important}
+  body.cd-print .card h3,body.cd-print .card .hint,body.cd-print .cd-cell b,body.cd-print .cd-cell small{color:#000!important}
+  body.cd-print .cd-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  body.cd-print .cd-cell{background:#fff!important;border:1px dashed #000!important}
+}
 </style>
 </head>
 <body>
@@ -539,9 +556,11 @@ function ago(d){ if(!d) return '—'; const s=(Date.now()-new Date(d))/1000; con
 const initial = s => (String(s||'؟').trim()[0]||'؟').toUpperCase();
 const ERR = {
   NOT_ADMIN:'هذا الحساب ليس مشرفاً', INVALID_URL:'رابط التنزيل غير صالح', BUILD_WENT_BACKWARDS:'رقم البناء أقلّ من المنشور — لا يجوز النزول',
-  INVALID_MONTHS:'عدد الأشهر بين 1 و60', INVALID_AMOUNT:'المبلغ غير صالح', INVALID_PLAN:'خطّة غير صالحة', USER_NOT_FOUND:'المستخدم غير موجود',
+  INVALID_MONTHS:'عدد الأشهر بين 1 و60', INVALID_AMOUNT:'المبلغ غير صالح', INVALID_PLAN:'خطّة غير صالحة', USER_NOT_FOUND:'المستخدم غير موجود', NO_PLAN:'هذا الحساب بلا خطّة — فعِّل له اشتراكاً أوّلاً',
   INVALID_DAYS:'عدد الأيام بين 1 و365', EMPTY_MESSAGE:'العنوان والنصّ مطلوبان', MESSAGE_TOO_LONG:'العنوان حتى 80 حرفاً والنصّ حتى 500',
   INVALID_TRIAL_DAYS:'مدّة التجربة بين 0 و365 يوماً', UNKNOWN_KEY:'إعداد غير معروف', INVALID_STATUS:'حالة غير صالحة', NOT_FOUND:'غير موجود',
+  OLD_SYP_SCALE:'هذا السعر بالليرة السوريّة القديمة. اكتبه بالليرة الجديدة (أقلّ من 1,000)',
+  RATE_OUT_OF_RANGE:'السعر خارج المجال المقبول: من 1 إلى أقلّ من 1,000', BAD_RATE:'السعر غير صالح',
 };
 function errText(e){ const m = e?.message || String(e); for (const k in ERR) if (m.includes(k)) return ERR[k];
   if (/function .* does not exist|Could not find the function/i.test(m)) return 'دالّة غير موجودة في القاعدة — شغّل ملف SQL الخاصّ باللوحة';
@@ -593,6 +612,7 @@ const VIEWS = [
   {id:'hs',     t:'صحة التجّار',            ic:'heart'},
   {id:'money',  t:'الاشتراكات والإيرادات', ic:'money'},
   {id:'msg',    t:'الرسائل',               ic:'msg',    sec:'التواصل والتحكم'},
+  {id:'fx',     t:'سعر الدولار اليوم',      ic:'money'},
   {id:'rel',    t:'الإصدارات',             ic:'rel'},
   {id:'cfg',    t:'الإعدادات عن بُعد',      ic:'cfg'},
   {id:'health', t:'صحة النظام',            ic:'health', sec:'المراقبة'},
@@ -886,6 +906,9 @@ async function openUser(id){
         <div class="card" style="padding:16px"><label class="f">تمديد التجربة (أيام)</label><div class="row"><input id="tDays" type="number" value="7" min="1" max="365" class="num"><button class="btn" id="tGo">تمديد</button></div></div>
         <div class="card" style="padding:16px"><label class="f">سحب الخطّة</label><button class="btn danger" id="rGo" style="width:100%;justify-content:center">إرجاعه للمجاني</button></div>
       </div>
+      ${(p.plan==='pro'||p.plan==='business')?`<div class="card" style="padding:16px;margin-top:12px"><label class="f">تبديل الخطّة (المدّة كما هي)</label>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">يتغيّر اسم الخطّة فقط: لا أشهر تُضاف ولا بيعة تُسجَّل. ${p.plan==='pro'?'تظهر له المحاسبة بعد تحديث تطبيقه.':'تختفي المحاسبة من تطبيقه، وبياناتها تبقى محفوظة.'}</div>
+        <button class="btn" id="swGo" style="width:100%;justify-content:center">حوّله إلى ${p.plan==='pro'?'Business':'Pro'}</button></div>`:''}
       <div class="card" style="padding:16px;margin-top:12px">
         <label class="f">رسالة خاصّة لهذا المستخدم</label>
         <input id="mT" placeholder="العنوان" maxlength="80" style="margin-bottom:8px">
@@ -937,6 +960,9 @@ async function openUser(id){
   $('#rGo').onclick = async () => {
     if (!await confirmBox('سحب الخطّة', 'سيعود الحساب إلى المجاني فوراً، وتُلغى اشتراكاته الفعّالة.', 'سحب الخطّة', true)) return;
     try { await rpc('admin_revoke_plan', {p_user:id}); toast('أُرجع إلى المجاني'); openUser(id); } catch(e){ toast(errText(e), true); } };
+  if ($('#swGo')) $('#swGo').onclick = async () => { const to = p.plan==='pro' ? 'business' : 'pro', nm = v => v==='pro' ? 'Pro' : 'Business';
+    if (!await confirmBox('تبديل الخطّة', `من <b>${nm(p.plan)}</b> إلى <b>${nm(to)}</b>. تاريخ الانتهاء لا يتغيّر.`, 'بدّل الخطّة')) return;
+    try { await rpc('admin_switch_plan', {p_user: id, p_plan: to}); toast('✅ بُدّلت الخطّة إلى ' + nm(to)); openUser(id); } catch(e){ toast(errText(e), true); } };
   $('#mGo').onclick = async () => {
     const t = $('#mT').value.trim(), b = $('#mB').value.trim();
     try { const r = await rpc('admin_broadcast', {p_segment:'single', p_title:t, p_body:b, p_user:id});
@@ -1095,6 +1121,48 @@ RENDER.msg = async () => {
 /* ═══════════════════════════════════════════════════════════════════
    🚀 الإصدارات
    ═══════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════
+   💵 سعر الدولار اليوم — يقترحه التطبيق على محلّات «الدولرة»، وصاحب المحل يؤكّد
+   ═══════════════════════════════════════════════════════════════════
+   بالليرة الجديدة (من 1/1/2026). اقتراحٌ لا أكثر: لا يُكتب سعرٌ في دفتر أحد
+   بلا كبسته. يبقى 36 ساعة، وبعدها يقترح التطبيق وسيط أسعار المحلّات. */
+RENDER.fx = async () => {
+  const d = await rpc('fx_recent', { p_code: 'SYP' });
+  const now = d.now || {};
+  const posted = d.posted || [];
+  const fmtR = x => Number(x).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  $('#view').innerHTML = `
+  <div class="grid g2">
+    <div class="card">
+      <div class="card-head"><div><h3>انشر سعر اليوم</h3><div class="hint">الدولار الواحد = كم ليرة سورية جديدة؟ بيوصل كاقتراح لكلّ محلّ دولرة، وهو بيأكّد.</div></div></div>
+      <label class="f">السعر (ليرة جديدة)</label>
+      <div class="row"><input id="fxRate" type="number" step="0.01" min="1" max="999" class="num" placeholder="154.50"></div>
+      <label class="f" style="margin-top:10px">المصدر (بيطلع للتاجر جنب السعر)</label>
+      <div class="row"><input id="fxLabel" type="text" maxlength="80" value="حسب سعر السوق اليوم"></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="fxGo">انشر</button></div>
+      <div class="hint" style="margin-top:12px">مصادر بيعتمد عليها الناس: موقع <a href="https://liraty.com/" target="_blank" rel="noopener noreferrer">الليرة اليوم</a>، و<a href="https://sp-today.com/" target="_blank" rel="noopener noreferrer">sp-today</a>، ونشرة <a href="https://cb.gov.sy/" target="_blank" rel="noopener noreferrer">المصرف المركزي</a> (أقلّ من السوق بنحو 15%). التاجر بيبيع بسعر السوق.</div>
+    </div>
+    <div class="card">
+      <h3>شو بيشوف التاجر هلّق</h3>
+      <div class="hint">آخر ما نُشر خلال 36 ساعة، وإلّا وسيط أسعار 3 محلّات أو أكتر خلال 24 ساعة</div>
+      <div style="font-size:40px;font-weight:800;margin:10px 0" class="num">${now.ok ? fmtR(now.rate) : '—'}</div>
+      <div class="hint">${now.ok ? (now.kind === 'shops' ? `وسيط ${now.shops} محلّات` : esc(now.label || 'إدارة الدفتر')) + ' · ' + ago(now.at) : 'ما في اقتراح: كلّ تاجر بيكتب سعره'}</div>
+      <h3 style="margin-top:16px">آخر ما نُشر</h3>
+      ${posted.length ? posted.map(r => `<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><b class="num">${fmtR(r.rate)}</b><span class="hint">${esc(r.label || '')} · ${ago(r.at)}</span></div>`).join('') : '<div class="hint">ما في شي لسّا</div>'}
+    </div>
+  </div>`;
+  $('#fxGo').onclick = async () => {
+    const v = parseFloat($('#fxRate').value);
+    if (!(v > 0)) return toast('اكتب السعر', true);
+    if (v >= 1000) return toast('هاد بالليرة القديمة؟ اكتبه بالجديدة (مثلاً 154.5)', true);
+    try {
+      await rpc('fx_set', { p_code: 'SYP', p_rate: v, p_label: $('#fxLabel').value });
+      toast('انتشر سعر اليوم ✓');
+      route();
+    } catch (e) { toast(errText(e), true); }
+  };
+};
+
 RENDER.rel = async () => {
   const r = await rpc('admin_get_release');
   const tot = r.devices_total || 0, up = r.devices_updated||0, old = r.devices_old||0, unk = r.devices_unknown||0;
@@ -1229,7 +1297,7 @@ RENDER.health = async () => {
 /* ═══════════════════════════════════════════════════════════════════
    📜 سجل الأفعال
    ═══════════════════════════════════════════════════════════════════ */
-const ACT = {grant_plan:['منح خطّة','b-ok'],revoke_plan:['سحب خطّة','b-expired'],grant_plan_bulk:['منح جماعي','b-ok'],set_release:['نشر إصدار','b-pro'],
+const ACT = {grant_plan:['منح خطّة','b-ok'],revoke_plan:['سحب خطّة','b-expired'],switch_plan:['تبديل خطّة','b-pro'],bulk_switch_plan:['تبديل خطط','b-pro'],grant_plan_bulk:['منح جماعي','b-ok'],set_release:['نشر إصدار','b-pro'],
   set_config:['تغيير إعداد','b-next'],extend_trial:['تمديد تجربة','b-trial'],broadcast:['رسالة','b-business'],update_subscription:['تعديل اشتراك','b-warn']};
 function actDetails(a){ const d = a.details || {};
   switch(a.action){
@@ -1240,6 +1308,8 @@ function actDetails(a){ const d = a.details || {};
     case 'update_subscription': return `${usd(d.amount_from)} ← <b>${usd(d.amount_to)}</b>${d.status_to!==d.status_from?' · '+esc(d.status_to):''}`;
     case 'broadcast': return `«${esc(d.title)}» · ${esc(d.segment)} · ${n0(d.count)} مستخدم`;
     case 'grant_plan_bulk': return `${esc(d.plan||'')} · ${n0(d.count||d.applied||0)} مستخدم`;
+    case 'switch_plan': return `${esc(d.from||'—')} ← <b>${esc(d.to)}</b> · المدّة كما هي${d.expires_at?' (حتى '+fdate(d.expires_at)+')':''}`;
+    case 'bulk_switch_plan': return `${esc(d.from||'—')} ← <b>${esc(d.to)}</b> · ${n0(d.merchants||0)} متجراً و${n0(d.clients||0)} حساب زبون · المدد كما هي`;
     default: return esc(JSON.stringify(d)).slice(0,120);
   } }
 RENDER.log = async () => {
@@ -1377,6 +1447,7 @@ const MOCK = (() => {
       case 'admin_broadcast': return {count: p.p_segment==='single'?1:23, user_ids:['u1']};
       case 'admin_grant_plan_custom': { const d=new Date(); d.setMonth(d.getMonth()+p.p_months); return d.toISOString(); }
       case 'admin_extend_trial': return new Date(now+p.p_days*day).toISOString();
+      case 'admin_switch_plan': return {changed:true, from:p.p_plan==='pro'?'business':'pro', plan:p.p_plan, expires_at:new Date(now+20*day).toISOString()};
       default: return null;
     } } };
 })();
@@ -1460,6 +1531,13 @@ const MOCK_PRO = (() => {
   } };
 })();
 { const _old = MOCK.rpc.bind(MOCK); MOCK.rpc = (n, p) => { const r = MOCK_PRO(n, p || {}); return r === undefined ? _old(n, p) : r; }; }
+// وضع التجربة: سعر الدولار اليوم
+{ const _old = MOCK.rpc.bind(MOCK); MOCK.rpc = (n, p) => {
+  if (n === 'fx_recent') return { now: { ok: true, kind: 'posted', rate: 154.5, label: 'حسب سعر السوق اليوم', at: new Date(Date.now() - 2 * 3600e3).toISOString() },
+                                  posted: [{ rate: 154.5, label: 'حسب سعر السوق اليوم', at: new Date(Date.now() - 2 * 3600e3).toISOString() },
+                                           { rate: 153.75, label: 'حسب سعر السوق اليوم', at: new Date(Date.now() - 26 * 3600e3).toISOString() }] };
+  if (n === 'fx_set') return { ok: true, code: 'SYP', rate: p.p_rate, label: p.p_label, at: new Date().toISOString() };
+  return _old(n, p); }; }
 
 /* ═══════════════════════════════════════════════════════════════════
    🚀 اللوحة الاحترافية — المرحلة ١
@@ -1488,7 +1566,7 @@ function setPeriod(d){ PERIOD = d; try { localStorage.setItem('daftar-admin-peri
 $$('#period button').forEach(b => b.onclick = () => setPeriod(+b.dataset.d)); paintPeriod();
 
 /* ═══ أدوات مشتركة ═══ */
-const CUR_SYM = {SAR:'ر.س', USD:'$', AED:'د.إ', IQD:'ع.د', TRY:'₺', SYP:'ل.س', EGP:'ج.م', JOD:'د.أ', LBP:'ل.ل', QAR:'ر.ق', KWD:'د.ك', EUR:'€', GBP:'£', YER:'ر.ي'};
+const CUR_SYM = {SAR:'ر.س', USD:'$', AED:'د.إ', IQD:'ع.د', TRY:'₺', SYP:'ل.س', EGP:'ج.م', JOD:'د.أ', LBP:'ل.ل', QAR:'ر.ق', KWD:'د.ك', EUR:'€', GBP:'£', YER:'ر.ي', LYD:'د.ل', DZD:'د.ج', SDG:'ج.س', MAD:'د.م', TND:'د.ت', OMR:'ر.ع', BHD:'د.ب', MRU:'أ.م', ILS:'₪'};
 /* «له عند الناس» كما يراه التاجر في تطبيقه: بالدولار إن كانت الدولرة مفعّلة،
    وإلا بعملته هو — فالتطبيق لا يحسب المبلغ بالدولار أصلاً حين تكون الدولرة موقوفة. */
 function owedTile(p, m){
@@ -2073,6 +2151,9 @@ function drawActions(id, p, b){
       <div class="card" style="padding:16px"><label class="f">تمديد التجربة (أيام)</label><div class="row"><input id="tDays" type="number" value="7" min="1" max="365" class="num"><button class="btn" id="tGo">تمديد</button></div></div>
       <div class="card" style="padding:16px"><label class="f">سحب الخطّة</label><button class="btn danger" id="rGo" style="width:100%;justify-content:center">إرجاعه للمجاني</button></div>
     </div>
+    ${(p.plan==='pro'||p.plan==='business')?`<div class="card" style="padding:16px;margin-top:12px"><label class="f">تبديل الخطّة (المدّة كما هي)</label>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">يتغيّر اسم الخطّة فقط: لا أشهر تُضاف ولا بيعة تُسجَّل. ${p.plan==='pro'?'تظهر له المحاسبة بعد تحديث تطبيقه.':'تختفي المحاسبة من تطبيقه، وبياناتها تبقى محفوظة.'}</div>
+        <button class="btn" id="swGo" style="width:100%;justify-content:center">حوّله إلى ${p.plan==='pro'?'Business':'Pro'}</button></div>`:''}
     <div class="card" style="padding:16px;margin-top:12px">
       <label class="f">رسالة خاصّة لهذا المستخدم</label>
       <input id="mT" placeholder="العنوان" maxlength="80" style="margin-bottom:8px">
@@ -2102,6 +2183,9 @@ function drawActions(id, p, b){
   $('#rGo').onclick = async () => {
     if (!await confirmBox('سحب الخطّة', 'سيعود الحساب إلى المجاني فوراً، وتُلغى اشتراكاته الفعّالة.', 'سحب الخطّة', true)) return;
     try { await rpc('admin_revoke_plan', {p_user: id}); toast('أُرجع إلى المجاني'); openUser(id, 'sub'); } catch(e){ toast(errText(e), true); } };
+  if ($('#swGo')) $('#swGo').onclick = async () => { const to = p.plan==='pro' ? 'business' : 'pro', nm = v => v==='pro' ? 'Pro' : 'Business';
+    if (!await confirmBox('تبديل الخطّة', `من <b>${nm(p.plan)}</b> إلى <b>${nm(to)}</b>. تاريخ الانتهاء لا يتغيّر.`, 'بدّل الخطّة')) return;
+    try { await rpc('admin_switch_plan', {p_user: id, p_plan: to}); toast('✅ بُدّلت الخطّة إلى ' + nm(to)); openUser(id, 'sub'); } catch(e){ toast(errText(e), true); } };
   $('#mGo').onclick = async () => {
     const t3 = $('#mT').value.trim(), bb = $('#mB').value.trim();
     try { const r = await rpc('admin_broadcast', {p_segment: 'single', p_title: t3, p_body: bb, p_user: id});
@@ -2150,6 +2234,198 @@ new MutationObserver(ms => { for (const m of ms) {
     if (n.matches('.seg, .tabs')) queueThumb(n); n.querySelectorAll('.seg, .tabs').forEach(queueThumb); }
 } }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['class']});
 addEventListener('resize', syncAllThumbs);
+
+/* ═══════════════════════════════════════════════════════════════════
+   🎟️ أكواد الاشتراك — بطاقات مدفوعة مسبقاً يبيعها الوكلاء
+   ═══════════════════════════════════════════════════════════════════
+   المشرف يولّد دفعة، والوكيل يبيعها بعمولة، والتاجر يكتب الكود في التطبيق
+   («الاشتراك والباقات» ← «لديّ كود اشتراك») فيُفعَّل اشتراكه بلا تدخّل.
+   القاعدة تحفظ بصمة الكود وآخر 4 خانات فقط، فالأكواد نفسها تُعرض هنا مرّة
+   واحدة عند التوليد. تبقى في ذاكرة هذه الصفحة حتى يؤكّد المشرف أنّه حفظها
+   (لو انتقل إلى قسم آخر وعاد وجدها)، ولا تُكتب في تخزين المتصفّح أبداً.
+   ملف القاعدة: أكواد_الاشتراك.sql — وقبل تشغيله يعرض القسم تنبيهاً فقط. */
+I.ticket = '<path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V15a3 3 0 0 0 0-6z"/><path d="M14 5v2.5M14 10.8v2.4M14 16.5V19"/>';
+VIEWS.splice(VIEWS.findIndex(v => v.id === 'money') + 1, 0, {id:'codes', t:'أكواد الاشتراك', ic:'ticket'});
+
+const CD_STATE = {new:['جديد','b-ok'], used:['مُستعمل','b-pro'], void:['ملغى','b-free'], expired:['منتهي','b-expired']};
+const CD_MODE = {new:'اشتراك جديد', trial:'بعد الشهر المجاني', extend:'تمديد', upgrade:'ترقية'};
+// رسائل هذا القسم أوّلاً: في ERR العامّ مفتاح NOT_FOUND يسبق CODE_NOT_FOUND فيخطف رسالته
+const CD_ERR = {NOT_ADMIN:'هذا الحساب ليس مشرفاً', INVALID_PLAN:'اختر الخطّة: Pro أو Business', INVALID_CODE_MONTHS:'مدّة الكود بين شهر واحد و24 شهراً',
+  INVALID_COUNT:'عدد الأكواد في الدفعة بين 1 و500', INVALID_VALID_DAYS:'صلاحيّة البطاقة بين يوم واحد و1095 يوماً', INVALID_STATE:'حالة غير معروفة',
+  CODE_NOT_FOUND:'هذا الكود غير موجود', CODE_USED:'هذا الكود مُستعمل فلا يُلغى. لسحب الاشتراك افتح صفحة المستخدم.'};
+const cdErr = e => { const m = e?.message || String(e); for (const k in CD_ERR) if (m.includes(k)) return CD_ERR[k]; return errText(e); };
+// اسم الخطّة لاتينيّ وسط جملة عربيّة: بلا عزله يلتصق به الرقم الذي بعده، فتُقرأ «Pro · 3 أشهر» «3 · Pro أشهر»
+const cdPlan = p => '\u2066' + (p === 'pro' ? 'Pro' : 'Business') + '\u2069';
+const cdNum = (n, one, two, few, many, hundred) => { n = Number(n) || 0; const r = n % 100;
+  return n === 1 ? one : n === 2 ? two : (r >= 3 && r <= 10) ? n0(n) + ' ' + few : r >= 11 ? n0(n) + ' ' + many : n0(n) + ' ' + hundred; };
+const cdMonths = n => cdNum(n, 'شهر واحد', 'شهران', 'أشهر', 'شهراً', 'شهر');
+const cdCount = n => cdNum(n, 'كود واحد', 'كودان', 'أكواد', 'كوداً', 'كود');
+const cdDays = n => cdNum(n, 'يوم واحد', 'يومان', 'أيام', 'يوماً', 'يوم');
+
+Object.assign(ACT, {create_codes:['توليد أكواد','b-pro'], void_code:['إلغاء كود','b-expired']});
+{ const _old = actDetails; actDetails = a => { const d = a.details || {};
+    if (a.action === 'create_codes') return `<b>${cdCount(d.count)}</b> · ${cdPlan(d.plan)} · ${cdMonths(d.months)}${d.agent ? ' · ' + esc(d.agent) : ''}`;
+    if (a.action === 'void_code') return `الكود المنتهي بـ <b class="num">${esc(d.last4)}</b>${d.agent ? ' · ' + esc(d.agent) : ''}`;
+    return _old(a); }; }
+
+// آخر دفعة وُلّدت ولم يؤكَّد حفظها — في الذاكرة فقط
+let cdFresh = null;
+const cdF = {batch:null, batchName:'', state:null, q:''};
+const cdArgs = () => ({p_batch: cdF.batch, p_state: cdF.state, p_search: cdF.q || null, p_limit: 500});
+// مثل confirmBox لكن بزرّ رفض يُسمّى: «إلغاء» بجانب «ألغِ الكود» لا يُفهم أيّهما يتراجع
+function cdConfirm(title, html, yes, no, danger){
+  return new Promise(res => { $('#modalBox').innerHTML = `<h4>${esc(title)}</h4><p>${html}</p><div class="form-actions"><button class="btn ${danger?'danger':'primary'}" id="mOk">${esc(yes)}</button><button class="btn ghost" id="mNo">${esc(no)}</button></div>`;
+    $('#modal').classList.add('on'); $('#mOk').onclick = () => { $('#modal').classList.remove('on'); res(true); }; $('#mNo').onclick = () => { $('#modal').classList.remove('on'); res(false); }; });
+}
+async function cdCopy(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  // متصفّح يمنع الحافظة (أو صفحة بلا https): الطريقة القديمة
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok;
+}
+function cdShowFresh(){
+  const box = $('#cdOut'); if (!box) return;
+  // تحذير المتصفّح عند إغلاق الصفحة أو تحديثها والأكواد ما زالت معروضة
+  window.onbeforeunload = cdFresh ? e => { e.preventDefault(); e.returnValue = ''; return ''; } : null;
+  if (!cdFresh) { box.innerHTML = ''; return; }
+  const r = cdFresh, head = `${cdPlan(r.plan)} · ${cdMonths(r.months)}`;
+  box.innerHTML = `<div class="card" style="margin-top:16px">
+    <div class="banner red no-print">${ico('warn')}<div><b>هذه الأكواد لن تُعرض مرة أخرى.</b><br>انسخها أو اطبعها الآن. لا يُحفظ في القاعدة إلا بصمة كل كود، فلا يمكن استرجاعه بعد إغلاق هذه الصفحة أو تحديثها.</div></div>
+    <div class="card-head"><div><h3>${cdCount(r.codes.length)} · ${head}</h3><div class="hint" style="margin:0">${r.agent ? 'الوكيل: ' + esc(r.agent) + ' · ' : ''}صالحة للتفعيل حتى ${fdate(r.valid_until)}</div></div>
+      <div class="form-actions no-print" style="margin:0"><button class="btn primary" id="cdCopy">نسخ الكل</button><button class="btn" id="cdPrint">طباعة</button><button class="btn ghost" id="cdHide">حفظتُها — أخفِها</button></div></div>
+    <div class="cd-grid">${r.codes.map(c => `<div class="cd-cell"><small>الدفتر · ${head}</small><b class="num">${esc(c)}</b><small>صالح للتفعيل حتى ${fdate(r.valid_until)}</small></div>`).join('')}</div>
+  </div>`;
+  $('#cdCopy').onclick = async () => { (await cdCopy(r.codes.join('\n'))) ? toast('نُسخت الأكواد: ' + cdCount(r.codes.length)) : toast('تعذّر النسخ. حدّد الأكواد وانسخها يدوياً.', true); };
+  // الطباعة بالمظهر النهاري دائماً: المظهر الليلي يطبع الورقة سوداء
+  $('#cdPrint').onclick = () => { const h = document.documentElement, th = h.dataset.theme; h.dataset.theme = 'light'; document.body.classList.add('cd-print');
+    window.addEventListener('afterprint', () => { document.body.classList.remove('cd-print'); h.dataset.theme = th; }, {once:true}); window.print(); };
+  $('#cdHide').onclick = async () => {
+    if (!await cdConfirm('إخفاء الأكواد', 'هل نسختها أو طبعتها؟ بعد الإخفاء لا يمكن عرضها مرة أخرى.', 'نعم، أخفِها', 'ليس بعد', true)) return;
+    cdFresh = null; cdShowFresh(); };
+}
+function cdDraw(d){
+  const bs = d.batches || [], cs = d.codes || [];
+  if (!$('#cdBatches')) return;
+  $('#cdBatches').innerHTML = bs.length ? `<div class="table-wrap" style="border:0;border-top:1px solid var(--line)"><table>
+    <thead><tr><th>الدفعة</th><th>الخطّة</th><th>المدّة</th><th>العدد</th><th>مُستعمل</th><th>جديد</th><th>ملغى</th><th>منتهي</th><th>صالحة حتى</th></tr></thead><tbody>${
+    bs.map(b => `<tr class="click" data-b="${esc(b.batch)}" data-n="${esc(b.agent || 'بلا وكيل')}"><td><div class="who"><b>${esc(b.agent || 'بلا وكيل')}</b><span>${fdt(b.created_at)}</span></div></td>
+      <td>${statusBadge(b.plan)}</td><td>${cdMonths(b.months)}</td><td class="num"><b>${n0(b.total)}</b></td><td class="num">${n0(b.used)}</td><td class="num">${n0(b.new)}</td>
+      <td class="num">${n0(b.void)}</td><td class="num">${n0(b.expired)}</td><td>${fdate(b.valid_until)}</td></tr>`).join('')}</tbody></table></div>`
+    : '<div class="empty">لا دفعات بعد. ولّد أول دفعة من النموذج أعلاه.</div>';
+  $$('#cdBatches [data-b]').forEach(tr => tr.onclick = () => { cdF.batch = tr.dataset.b; cdF.batchName = tr.dataset.n; cdReload(); });
+  $('#cdPill').innerHTML = cdF.batch ? `<button class="chip on" id="cdAll">دفعة: ${esc(cdF.batchName)} ✕</button>` : '';
+  if (cdF.batch) $('#cdAll').onclick = () => { cdF.batch = null; cdReload(); };
+  $('#cdList').innerHTML = `<div class="table-wrap" style="border:0;border-top:1px solid var(--line)"><table>
+    <thead><tr><th>الكود</th><th>الخطّة</th><th>المدّة</th><th class="t">الوكيل</th><th>الحالة</th><th class="t">فعّله</th><th>صالح حتى</th><th></th></tr></thead><tbody>${
+    cs.map(c => { const [t, cl] = CD_STATE[c.state] || [esc(c.state), 'b-free'], info = c.redeem_info || {};
+      const who = c.state !== 'used' ? '—' : `<div class="who"${c.redeemed_by ? ` data-u="${esc(c.redeemed_by)}" style="cursor:pointer"` : ''}><b>${esc(c.redeemed_name || 'حساب محذوف')}</b><span>${fdt(c.redeemed_at)}${
+        CD_MODE[info.mode] ? ' · ' + CD_MODE[info.mode] : ''}${info.pro_days ? ' · ' + cdDays(info.pro_days) + ' Pro صارت ' + cdDays(info.bonus_days) + ' Business' : info.lost_days ? ' · لم تُنقل ' + cdDays(info.lost_days) : ''}</span></div>`;
+      return `<tr><td><span class="num cd-code">••••-••••-${esc(c.last4)}</span></td><td>${statusBadge(c.plan)}</td><td>${cdMonths(c.months)}</td><td class="t">${esc(c.agent || '—')}</td>
+        <td><span class="badge ${cl}"><i class="dot"></i>${t}</span></td><td class="t">${who}</td><td>${c.state === 'void' ? 'أُلغي ' + fdate(c.voided_at) : fdate(c.valid_until)}</td>
+        <td>${c.state === 'new' ? `<button class="btn sm danger" data-void="${esc(c.id)}" data-l4="${esc(c.last4)}">إلغاء</button>` : ''}</td></tr>`; }).join('')
+      || '<tr><td colspan="8" class="empty">لا أكواد بهذه التصفية</td></tr>'}</tbody></table></div>`;
+  $$('#cdList [data-u]').forEach(el => el.onclick = () => openUser(el.dataset.u));
+  $$('#cdList [data-void]').forEach(b => b.onclick = async () => {
+    if (!await cdConfirm('إلغاء الكود', `الكود المنتهي بـ <b class="num">${esc(b.dataset.l4)}</b> لن يقبله التطبيق بعد الآن. يُستعمل هذا لبطاقة لم تُبَع أو ضاعت، ولا يمكن التراجع عنه.`, 'ألغِ هذا الكود', 'تراجع', true)) return;
+    b.disabled = true;
+    try { await rpc('admin_void_code', {p_id: b.dataset.void}); toast('أُلغي الكود'); } catch (e) { toast(cdErr(e), true); }
+    cdReload(); });
+}
+async function cdReload(){ try { cdDraw(await rpc('admin_list_codes', cdArgs())); } catch (e) { toast(cdErr(e), true); } }
+
+RENDER.codes = async () => {
+  let d;
+  try { d = await rpc('admin_list_codes', cdArgs()); }
+  catch (e) { if (!missingFn(e)) throw e;
+    $('#view').innerHTML = `<div class="banner info">${ico('info')}<div><b>هذا القسم يحتاج ملف SQL جديداً.</b><br>شغّل <b>أكواد_الاشتراك.sql</b> في Supabase ← SQL Editor، ثم اضغط «تحديث».</div></div>`; return; }
+  const ST = [['', 'الكل'], ['new', 'جديد'], ['used', 'مُستعمل'], ['void', 'ملغى'], ['expired', 'منتهي']];
+  $('#view').innerHTML = `
+  <div class="grid g21">
+    <div class="card">
+      <h3>توليد دفعة أكواد</h3><div class="hint">كل دفعة لوكيل واحد وبخطّة ومدّة واحدة. الوكيل يبيع البطاقة، والتاجر يكتب كودها في التطبيق فيُفعَّل اشتراكه فوراً.</div>
+      <label class="f">الخطّة</label>
+      <div class="seg" id="cdPlan" style="max-width:260px"><button data-v="pro">Pro</button><button data-v="business" class="on">Business</button></div>
+      <div class="row" style="margin-top:14px">
+        <div><label class="f">المدّة بالأشهر (1–24)</label><input id="cdM" type="number" min="1" max="24" value="1" class="num"></div>
+        <div><label class="f">عدد الأكواد (1–500)</label><input id="cdN" type="number" min="1" max="500" value="10" class="num"></div>
+      </div>
+      <div class="chips" id="cdMs" style="margin:10px 0 0">${[1, 3, 6, 12].map(m => `<button class="chip ${m === 1 ? 'on' : ''}" data-m="${m}">${cdMonths(m)}</button>`).join('')}</div>
+      <label class="f" style="margin-top:14px">الوكيل الذي يبيعها</label>
+      <input id="cdAgent" maxlength="80" placeholder="مثلاً: مكتب الأمانة للحوالات — حلب">
+      <label class="f" style="margin-top:14px">صلاحيّة البطاقة قبل التفعيل (بالأيام، حتى 1095)</label>
+      <input id="cdDays" type="number" min="1" max="1095" value="365" class="num" style="max-width:160px">
+      <div class="form-actions"><button class="btn primary" id="cdGo">توليد الأكواد</button><span id="cdPrev" style="color:var(--muted);font-size:12.5px"></span></div>
+    </div>
+    <div class="card">
+      <h3>ماذا يحدث عند التفعيل؟</h3><div class="hint">حين يكتب التاجر الكود في التطبيق</div>
+      <ul class="cd-rules">
+        <li>بلا اشتراك فعّال: تبدأ خطّة الكود من يوم التفعيل.</li>
+        <li>في الشهر المجاني: تُحسب المدّة من نهايته، فلا يخسر أيامه.</li>
+        <li>الخطّة نفسها فعّالة: تُضاف المدّة إلى تاريخ انتهائها.</li>
+        <li>Pro فعّالة والكود Business: ترقية من يوم التفعيل بعد أن يؤكّدها التاجر، والأيام الباقية من Pro تتحوّل إلى نصفها في Business (20 يوم Pro = 10 أيام Business) قبل مدّة الكود.</li>
+        <li>Business فعّالة والكود Pro: يُرفض، ولا يُستهلك الكود.</li>
+        <li>خمسة أكواد خاطئة في ساعة توقف الحساب عن المحاولة ساعة.</li>
+      </ul>
+    </div>
+  </div>
+  <div id="cdOut"></div>
+  <div class="card" style="margin-top:16px;padding:0"><div style="padding:18px 20px 6px"><h3>الدفعات</h3><div class="hint">كشف كل وكيل: كم بطاقة أخذ وكم فُعِّل منها. انقر الدفعة لعرض أكوادها.</div></div><div id="cdBatches"></div></div>
+  <div class="card" style="margin-top:16px;padding:0"><div style="padding:18px 20px 6px"><h3>الأكواد</h3><div class="hint">يظهر من كل كود آخر 4 خانات فقط. «إلغاء» لبطاقة لم تُبَع أو ضاعت.</div>
+      <div class="chips" style="margin-bottom:10px"><span id="cdPill"></span>${ST.map(([k, t]) => `<button class="chip ${(cdF.state || '') === k ? 'on' : ''}" data-st="${k}">${t}</button>`).join('')}</div>
+      <input id="cdQ" value="${esc(cdF.q)}" placeholder="ابحث: الكود كاملاً، أو آخر 4 خانات، أو اسم الوكيل" style="max-width:420px;margin-bottom:12px"></div>
+    <div id="cdList"></div></div>`;
+  let plan = 'business';
+  const val = () => ({months: Math.round(+$('#cdM').value), count: Math.round(+$('#cdN').value), days: Math.round(+$('#cdDays').value), agent: $('#cdAgent').value.trim()});
+  const prev = () => { const v = val(); const until = new Date(Date.now() + (v.days || 0) * 864e5);
+    $('#cdPrev').textContent = (v.months >= 1 && v.months <= 24 && v.count >= 1 && v.count <= 500 && v.days >= 1 && v.days <= 1095)
+      ? `${cdCount(v.count)} · ${cdPlan(plan)} · ${cdMonths(v.months)} · صالحة للتفعيل حتى ${fdate(until)}` : ''; };
+  $$('#cdPlan button').forEach(x => x.onclick = () => { plan = x.dataset.v; $$('#cdPlan button').forEach(y => y.classList.toggle('on', y === x)); prev(); });
+  $$('#cdMs .chip').forEach(x => x.onclick = () => { $('#cdM').value = x.dataset.m; $$('#cdMs .chip').forEach(y => y.classList.toggle('on', y === x)); prev(); });
+  $('#cdM').oninput = () => { $$('#cdMs .chip').forEach(y => y.classList.toggle('on', y.dataset.m === $('#cdM').value)); prev(); };
+  $('#cdN').oninput = prev; $('#cdDays').oninput = prev; prev();
+  $('#cdGo').onclick = async () => {
+    const v = val();
+    if (!(v.months >= 1 && v.months <= 24)) return toast(CD_ERR.INVALID_CODE_MONTHS, true);
+    if (!(v.count >= 1 && v.count <= 500)) return toast(CD_ERR.INVALID_COUNT, true);
+    if (!(v.days >= 1 && v.days <= 1095)) return toast(CD_ERR.INVALID_VALID_DAYS, true);
+    if (cdFresh && !await cdConfirm('أكواد لم يُؤكَّد حفظها', 'في الصفحة دفعة أكواد لم تؤكّد أنك حفظتها. توليد دفعة جديدة يخفيها نهائياً.', 'ولّد وأخفِ السابقة', 'تراجع', true)) return;
+    if (!await cdConfirm('توليد الأكواد', `${cdCount(v.count)} · ${cdPlan(plan)} · ${cdMonths(v.months)}${v.agent ? ' · ' + esc(v.agent) : ''}.<br>ستُعرض الأكواد مرة واحدة فقط.`, 'توليد', 'تراجع')) return;
+    $('#cdGo').disabled = true;
+    try {
+      const r = await rpc('admin_create_codes', {p_plan: plan, p_months: v.months, p_count: v.count, p_agent: v.agent || null, p_valid_days: v.days});
+      cdFresh = r; cdShowFresh(); toast('وُلّدت الأكواد: ' + cdCount(r.codes.length));
+      $('#cdOut').scrollIntoView({behavior: 'smooth', block: 'start'}); cdReload();
+    } catch (e) { toast(cdErr(e), true); }
+    if ($('#cdGo')) $('#cdGo').disabled = false;
+  };
+  $$('[data-st]').forEach(b => b.onclick = () => { cdF.state = b.dataset.st || null; $$('[data-st]').forEach(x => x.classList.toggle('on', x === b)); cdReload(); });
+  let qt; $('#cdQ').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { cdF.q = e.target.value.trim(); cdReload(); }, 350); };
+  cdShowFresh(); cdDraw(d);
+};
+
+// وضع المعاينة (?demo=1): أكواد وهميّة في الذاكرة، بالشكل نفسه الذي تُرجعه القاعدة
+{ const _old = MOCK.rpc.bind(MOCK), day = 864e5, iso = t => new Date(t).toISOString(), A = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+  const mk = () => { let s = ''; while (s.length < 12) { for (const x of crypto.getRandomValues(new Uint8Array(16))) if ((x & 31) < 31 && s.length < 12) s += A[x & 31]; } return s; };
+  const rows = [], add = (n, plan, months, agent, ago, days, f) => { const batch = 'b' + rows.length;
+    for (let i = 0; i < n; i++) rows.push(Object.assign({id: 'c' + rows.length, code: mk(), plan, months, batch, agent, created_at: iso(Date.now() - ago * day),
+      valid_until: iso(Date.now() + (days - ago) * day), redeemed_at: null, redeemed_by: null, redeemed_name: null, redeem_info: null, voided_at: null}, f ? f(i) : {})); };
+  add(6, 'business', 3, 'مكتب الأمانة للحوالات — حلب', 9, 365, i => i < 2 ? {redeemed_at: iso(Date.now() - (i + 1) * day), redeemed_by: 'u' + (i + 1), redeemed_name: ['بقالة النور', 'صيدلية الشفاء'][i],
+    redeem_info: {mode: ['trial', 'new'][i]}} : i === 5 ? {voided_at: iso(Date.now() - 2 * day)} : {});
+  add(4, 'pro', 1, 'مركز الريان للاتصالات — دمشق', 40, 30, i => i === 0 ? {redeemed_at: iso(Date.now() - 20 * day), redeemed_by: 'u4', redeemed_name: 'متجر القلب', redeem_info: {mode: 'extend'}} : {});
+  const st = r => r.voided_at ? 'void' : r.redeemed_at ? 'used' : new Date(r.valid_until) <= new Date() ? 'expired' : 'new';
+  const pub = r => { const o = Object.assign({}, r, {last4: r.code.slice(-4), state: st(r)}); delete o.code; return o; };
+  MOCK.rpc = (n, p) => { p = p || {};
+    if (n === 'admin_list_codes') { const q = (p.p_search || '').trim(), norm = q.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const codes = rows.filter(r => (!p.p_batch || r.batch === p.p_batch) && (!p.p_state || st(r) === p.p_state)
+        && (!q || r.code === norm || (norm.length === 4 && r.code.slice(-4) === norm) || (r.agent || '').includes(q))).map(pub).reverse().slice(0, p.p_limit || 300);
+      const by = {}; rows.forEach(r => { const b = by[r.batch] || (by[r.batch] = {batch: r.batch, agent: r.agent, plan: r.plan, months: r.months, created_at: r.created_at, valid_until: r.valid_until, total: 0, used: 0, void: 0, expired: 0, new: 0}); b.total++; b[st(r)]++; });
+      return {codes, batches: Object.values(by).reverse()}; }
+    if (n === 'admin_create_codes') { const from = rows.length; add(p.p_count, p.p_plan, p.p_months, p.p_agent, 0, p.p_valid_days);
+      const made = rows.slice(from); return {batch: made[0].batch, plan: p.p_plan, months: p.p_months, count: made.length, agent: p.p_agent, valid_until: made[0].valid_until,
+        codes: made.map(r => r.code.replace(/(.{4})(.{4})(.{4})/, '$1-$2-$3'))}; }
+    if (n === 'admin_void_code') { const r = rows.find(x => x.id === p.p_id); if (!r) throw new Error('CODE_NOT_FOUND'); if (r.redeemed_at) throw new Error('CODE_USED');
+      r.voided_at = r.voided_at || iso(Date.now()); return {ok: true, id: r.id, state: 'void'}; }
+    return _old(n, p); }; }
 
 if (DEMO) { $('#login').style.display='none'; }
 boot();
