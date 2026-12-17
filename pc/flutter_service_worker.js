@@ -1,14 +1,16 @@
+const __daftarBase = self.registration.scope.replace(/\/$/, '');
 'use strict';
 const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"flutter_bootstrap.js": "154ed9e52dbd2c8823fde5ce4cd77470",
+const RESOURCES = {"flutter_bootstrap.js": "88cc1ffd340ba226a2ac73b82c67a938",
 "version.json": "33ae68714ec553619f2ee2d6376e74a7",
 "index.html": "87f62fc146d125b1aeca1b2007d173a7",
 "/": "87f62fc146d125b1aeca1b2007d173a7",
-"main.dart.js": "73191895646b8d49af599db75a551acc",
+"main.dart.js": "9a52e66640df5ee2d4200185bac2f232",
 "flutter.js": "24bc71911b75b5f8135c949e27a2984e",
+"pc_build.json": "033238844877d2f419bb4c21a5ad6ac6",
 "favicon.png": "79a259a7a3d5c8a93d024d08d43ff71b",
 "icons/Icon-192.png": "849a3a6541e33a6c01a030f4f857d3a6",
 "icons/Icon-maskable-192.png": "849a3a6541e33a6c01a030f4f857d3a6",
@@ -83,9 +85,9 @@ self.addEventListener("activate", function(event) {
         return;
       }
       var oldManifest = await manifest.json();
-      var origin = self.location.origin;
+      var origin = __daftarBase;
       for (var request of await contentCache.keys()) {
-        var key = request.url.substring(origin.length + 1);
+        var key = request.url.substring(__daftarBase.length + 1);
         if (key == "") {
           key = "/";
         }
@@ -123,8 +125,8 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== 'GET') {
     return;
   }
-  var origin = self.location.origin;
-  var key = event.request.url.substring(origin.length + 1);
+  var origin = __daftarBase;
+  var key = event.request.url.substring(__daftarBase.length + 1);
   // Redirect URLs to the index.html
   if (key.indexOf('?v=') != -1) {
     key = key.split('?v=')[0];
@@ -175,7 +177,7 @@ async function downloadOffline() {
   var contentCache = await caches.open(CACHE_NAME);
   var currentContent = {};
   for (var request of await contentCache.keys()) {
-    var key = request.url.substring(origin.length + 1);
+    var key = request.url.substring(__daftarBase.length + 1);
     if (key == "") {
       key = "/";
     }
