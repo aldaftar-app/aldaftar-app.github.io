@@ -1,790 +1,1089 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تطبيق الدفتر — دفترك ودفتر زبونك في مكان واحد</title>
-<meta name="description" content="تطبيق الدفتر: تطبيق محاسبة عربي بسيط. التاجر يسجّل ديون زبائنه، والزبون يرى ما عليه بنفسه لحظياً. حمّل التطبيق مجاناً." />
-<meta property="og:title" content="تطبيق الدفتر — دفترك ودفتر زبونك في مكان واحد" />
-<meta property="og:description" content="التاجر يسجّل الديون، والزبون يرى ما عليه بنفسه، لحظياً وبدقّة." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="https://aldaftar-app.github.io/images/icon-192.png" />
-
-<!-- ─── الأيقونة ──────────────────────────────────────────────────
-     كانت الكرة الرمادية الافتراضية. وهي تُقرأ «موقعٌ لا صاحب له».
-     والتاجر يفتح عشرة تبويبات، فالأيقونة هي ما يجده بها.           -->
+<title>تطبيق الدفتر — دفتر الديون ومحاسبة المتجر في تطبيق واحد</title>
+<meta name="description" content="تطبيق الدفتر: المتجر يسجّل الديون والدفعات، والزبون يرى حسابه بنفسه. ومعه بيع بالباركود ومخزون وصندوق، على الهاتف والحاسوب. الشهر الأوّل مجاناً.">
+<link rel="canonical" href="https://al-daftar.com/">
+<meta name="theme-color" content="#1D4ED8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="تطبيق الدفتر">
+<meta property="og:title" content="تطبيق الدفتر — دفتر الديون ومحاسبة المتجر في تطبيق واحد">
+<meta property="og:description" content="المتجر يسجّل، والزبون يرى حسابه بنفسه. بيع بالباركود ومخزون وصندوق، على الهاتف والحاسوب.">
+<meta property="og:url" content="https://al-daftar.com/">
+<meta property="og:image" content="https://al-daftar.com/images/icon-192.png">
+<link rel="icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
-<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<meta name="theme-color" content="#2563EB">
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+<script>document.documentElement.className = 'js';</script>
 <style>
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: Cairo, system-ui, sans-serif; line-height: 1.6; color: #1E293B; background: #FFFFFF; -webkit-font-smoothing: antialiased; }
-  * { box-sizing: border-box; }
-  a { color: #2563EB; text-decoration: none; }
-  a:hover { color: #1D4ED8; text-decoration: underline; }
-  h1, h2, h3 { line-height: 1.35; text-wrap: pretty; }
-  p { text-wrap: pretty; }
-  section[id] { scroll-margin-top: 88px; }
-  @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  @keyframes revealUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-  @keyframes revealSide { from { opacity: 0; transform: translateX(-30px) scale(.985); } to { opacity: 1; transform: none; } }
-  @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  @keyframes glowPulse { 0%, 100% { box-shadow: 0 10px 24px rgba(15,23,42,.22); } 50% { box-shadow: 0 14px 36px rgba(255,255,255,.4); } }
-  @keyframes flowRight { 0% { transform: translateX(0); opacity: .35; } 50% { transform: translateX(-14px); opacity: 1; } 100% { transform: translateX(0); opacity: .35; } }
-</style>
-<style>
-  /* ═══ التجاوب: يعوّض عن سمات data-nav / data-cols في إطار Design ═══ */
-  /* الجوال (افتراضي): قائمة همبرغر ظاهرة، وروابط سطح المكتب مخفية */
-  @media (min-width: 900px) {
-    nav[data-nav="desktop"] { display: flex !important; }
-    a[data-nav="cta"]       { display: inline-flex !important; }
-    button[data-nav="burger"] { display: none !important; }
-    #mobileMenu             { display: none !important; }
-    /* الأعمدة المزدوجة (النص + الهواتف) على الشاشات الكبيرة */
-    [data-cols="1.05fr .95fr"] { grid-template-columns: 1.05fr .95fr !important; }
-    [data-cols="1fr .85fr"]    { grid-template-columns: 1fr .85fr !important; }
-  }
+/* ══════════════════════════════════════════════════════════════════════
+   تطبيق الدفتر — الصفحة الرئيسيّة (النسخة 2.0، 17-12-2026)
+   الهويّة: أزرق التطبيق، خطّ Cairo، بطاقات بيضاء. الصفحة تملأ العرض كلّه
+   (حتى 1440). الحركة مبنيّة بالكود بلا مكتبات:
+     • الواجهة: خمسة هواتف في قوس ثلاثيّ الأبعاد، تدخل تباعاً وتميل مع المؤشّر.
+     • «جولة في التطبيق»: هاتف ثابت تتبدّل شاشته ويدور مع التمرير.
+     • الحاسوب: لابتوب يُفتح غطاؤه بمقدار ما تنزل.
+   كلّ الشاشات لقطات حقيقيّة من 2.0.0 ببيانات تجريبيّة (images/v2).
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  --blue:#2563EB; --blue-d:#1D4ED8; --blue-dd:#1E3A8A; --sky:#60A5FA; --ice:#EFF6FF;
+  --ink:#0F172A; --ink2:#334155; --mut:#64748B; --line:#E2E8F0; --bg:#F8FAFC; --card:#FFFFFF;
+  --navy:#0B1220; --green:#10B981; --red:#EF4444; --amber:#F59E0B; --violet:#7C3AED;
+  --pad:clamp(20px,5vw,84px); --r:22px;
+  --f:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--card);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media (min-width:1400px){body{font-size:18px}}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(calc(100% - 2*var(--pad)),1440px);margin-inline:auto}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-  /* ═══ حركات الظهور عند التمرير ═══ */
-  [data-reveal], [data-reveal-group] > * { opacity: 0; }
-  .revealed[data-reveal="side"] { animation: revealSide .7s ease both; opacity: 1; }
-  .revealed[data-reveal] { animation: revealUp .6s ease both; opacity: 1; }
-  [data-reveal-group] > .revealed { animation: revealUp .55s ease both; opacity: 1; }
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal], [data-reveal-group] > * { opacity: 1 !important; animation: none !important; }
-  }
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
 
-  /* أماكن الصور: تظهر كإطار متقطّع أنيق إن لم تُرفع الصورة بعد */
-  img.slot { display:block; width:100%; height:auto; object-fit:cover; background:#F1F5F9; }
-  img.slot.missing { min-height:180px; border:2px dashed #CBD5E1; background:#F8FAFC;
-    position:relative; content-visibility:auto; }
-  img.slot.missing::after { content: attr(data-ph); position:absolute; inset:0;
-    display:flex; align-items:center; justify-content:center; color:#64748B;
-    font-size:14px; font-weight:600; text-align:center; padding:12px; background:#F8FAFC;
-    border-radius:inherit; }
-  a:hover { filter:brightness(1.05); }
-  button { font-family:inherit; }
-  .faq-a[hidden], #mobileMenu[hidden], #formSent[hidden], .page[hidden] { display:none !important; }
+/* ── الأزرار ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:17px;font:800 17px/1 var(--f);
+  text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-blue{background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff;box-shadow:0 14px 30px -14px rgba(37,99,235,.9),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-white{background:#fff;color:var(--blue-d);box-shadow:0 18px 40px -18px rgba(2,6,23,.55)}
+.btn-glass{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.38);backdrop-filter:blur(8px)}
+.btn-glass:hover{background:rgba(255,255,255,.2)}
+.btn-line{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-line:hover{border-color:var(--blue);color:var(--blue-d)}
+.btn-sm{min-height:44px;padding:0 16px;font-size:15px;border-radius:13px;font-weight:700}
+
+/* ── الترويسة ── */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(226,232,240,.9)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:72px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;font-size:21px;white-space:nowrap}
+.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#3B82F6,#1D4ED8);display:grid;place-items:center;flex:none;box-shadow:0 8px 18px -8px rgba(37,99,235,.8)}
+.mark svg{width:25px;height:25px;fill:#fff}
+.nav{display:none;gap:2px;margin-inline:auto}
+.nav a{text-decoration:none;color:var(--ink2);font-size:15.5px;font-weight:700;padding:9px 14px;border-radius:11px;transition:background .2s,color .2s}
+.nav a:hover{background:var(--ice);color:var(--blue-d)}
+.acts{display:flex;gap:8px;margin-inline-start:auto}
+.acts .pcbtn{display:none}
+.burger{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.menu{display:none;border-top:1px solid var(--line);background:#fff}
+.menu.open{display:block}
+.menu a{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;padding:14px 20px;border-bottom:1px solid var(--line)}
+.menu a.hl{color:var(--blue-d)}
+@media (min-width:1000px){.nav{display:flex}.acts .pcbtn{display:inline-flex}.burger,.menu{display:none!important}.acts{margin-inline-start:0}}
+
+/* ── إطار الهاتف: شريط علويّ وكاميرا وشريط سفليّ، كما يُرى الهاتف ── */
+.device{--dw:270px;position:relative;width:var(--dw);flex:none;border-radius:calc(var(--dw)*.14);padding:calc(var(--dw)*.032);
+  background:linear-gradient(145deg,#1B2540,#070B16);
+  box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 0 0 1.5px #05070D,0 60px 90px -45px rgba(2,6,23,.8),0 24px 40px -24px rgba(2,6,23,.5)}
+.device::before,.device::after{content:"";position:absolute;inset-inline-end:-3px;width:3px;border-radius:2px;background:#0A0F1C}
+.device::before{top:22%;height:9%}
+.device::after{top:34%;height:14%}
+.screen{position:relative;border-radius:calc(var(--dw)*.108);overflow:hidden;background:var(--top,#F8FAFC)}
+.sb{position:relative;height:calc(var(--dw)*.112);padding:calc(var(--dw)*.018) calc(var(--dw)*.085) 0;display:flex;align-items:center;justify-content:space-between;direction:ltr;
+  font:800 calc(var(--dw)*.046)/1 var(--f);color:var(--sbc,#0F172A);background:var(--top,#F8FAFC);transition:background .6s,color .6s}
+.sb i{position:absolute;left:50%;top:calc(var(--dw)*.034);width:calc(var(--dw)*.042);height:calc(var(--dw)*.042);margin-left:calc(var(--dw)*-.021);border-radius:50%;background:#070B16;box-shadow:0 0 0 1.5px rgba(255,255,255,.06)}
+.sb svg{height:calc(var(--dw)*.042);width:calc(var(--dw)*.186);flex:none;fill:currentColor}
+.screen>img{width:100%}
+.gb{height:calc(var(--dw)*.066);background:var(--bot,#FFFFFF);display:grid;place-items:center}
+.gb::after{content:"";width:36%;height:calc(var(--dw)*.015);border-radius:99px;background:#0F172A;opacity:.85}
+.device.dark{--top:#1E293B;--sbc:#FFFFFF}
+
+/* ══════════ الواجهة: نصّ في الوسط وقوس من خمسة هواتف ══════════ */
+.hero{position:relative;color:#fff;overflow:hidden;isolation:isolate;text-align:center;
+  background:radial-gradient(1200px 700px at 50% -20%,rgba(147,197,253,.6),transparent 62%),radial-gradient(900px 700px at 0% 110%,#172554,transparent 60%),radial-gradient(900px 700px at 100% 110%,#172554,transparent 60%),linear-gradient(180deg,#1E40AF 0%,#2563EB 48%,#1D4ED8 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px) 0 0/26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 75%)}
+.hero .copy{padding-top:clamp(36px,4.2vw,70px);max-width:1180px;margin-inline:auto}
+.pill{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);
+  border-radius:999px;padding:8px 20px;font-size:15px;font-weight:700}
+.pill b{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.pill span+span::before{content:"•";margin-inline-end:12px;opacity:.6}
+h1{font-size:clamp(34px,5vw,76px);line-height:1.22;font-weight:900;letter-spacing:-.5px;margin-top:22px;text-wrap:balance;text-shadow:0 4px 40px rgba(15,23,42,.3)}
+h1 em{font-style:normal;color:#CFE4FF}
+.lead{font-size:clamp(17.5px,1.55vw,22px);color:#DBEAFE;margin:16px auto 0;max-width:44em}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.rail{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:26px auto 0;max-width:1020px;text-align:start}
+.rail div{display:flex;gap:11px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:18px;padding:11px 14px}
+.rail span{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--blue-d);display:grid;place-items:center;flex:none}
+.rail b{display:block;font-size:15.5px;font-weight:800;line-height:1.4}
+.rail small{display:block;font-size:12.5px;color:#BFDBFE;line-height:1.4}
+@media (min-width:900px){.rail{grid-template-columns:repeat(4,1fr);gap:14px}.rail div{padding:14px 16px}.rail b{font-size:16.5px}.rail small{font-size:13.5px}}
+
+.arc{--adw:clamp(170px,21vw,312px);position:relative;height:calc(var(--adw)*1.72);margin-top:clamp(28px,3vw,50px);perspective:2400px}
+.arc .stage{position:absolute;inset:0;transform-style:preserve-3d;transform:translateY(var(--ty,0px)) rotateX(var(--ax,0deg)) rotateY(var(--ay,0deg));will-change:transform}
+.slot{position:absolute;top:0;left:50%;width:var(--adw);margin-left:calc(var(--adw)/-2);transform-style:preserve-3d;
+  transform:translateX(calc(var(--adw)*var(--x))) translateY(calc(var(--adw)*var(--y))) translateZ(var(--z)) rotateY(var(--r))}
+.slot .device{--dw:var(--adw)}
+.js .slot .device{opacity:0;animation:rise 1.1s var(--ease) var(--dl) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(160px) scale(.94)}to{opacity:1;transform:none}}
+.slot.p0{--x:0;--y:0;--z:0px;--r:0deg;--dl:.1s;z-index:5}
+.slot.p1{--x:1.0;--y:.07;--z:-150px;--r:-24deg;--dl:.25s;z-index:4}
+.slot.n1{--x:-1.0;--y:.07;--z:-150px;--r:24deg;--dl:.25s;z-index:4}
+.slot.p2{--x:1.92;--y:.2;--z:-330px;--r:-38deg;--dl:.42s;z-index:3}
+.slot.n2{--x:-1.92;--y:.2;--z:-330px;--r:38deg;--dl:.42s;z-index:3}
+.chip{position:absolute;z-index:8;background:rgba(255,255,255,.97);color:var(--ink);border-radius:20px;padding:12px 16px;display:flex;gap:11px;align-items:center;text-align:start;
+  box-shadow:0 30px 60px -24px rgba(2,6,23,.7),0 0 0 1px rgba(255,255,255,.6) inset;font-size:14.5px;line-height:1.45;white-space:nowrap}
+.js .chip{opacity:0;animation:pop .7s var(--ease) var(--dl,1.2s) forwards}
+@keyframes pop{from{opacity:0;transform:translateZ(var(--cz,160px)) scale(.7)}to{opacity:1;transform:translateZ(var(--cz,160px)) scale(1)}}
+.chip small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.chip strong{font-weight:800}
+.chip .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
+.chip .dot svg{width:21px;height:21px}
+.chip.c1{top:16%;left:50%;margin-left:calc(var(--adw)*.36);--dl:1.1s}
+.chip.c2{top:46%;right:50%;margin-right:calc(var(--adw)*.4);--dl:1.3s}
+.chip.c3{top:70%;left:50%;margin-left:calc(var(--adw)*.3);--dl:1.5s}
+@media (max-width:760px){
+  .arc{--adw:52vw;height:calc(var(--adw)*1.8)}
+  .slot.p2,.slot.n2{display:none}
+  .slot.p1{--x:.94}.slot.n1{--x:-.94}
+  .chip{font-size:12px;padding:8px 11px;border-radius:15px}.chip small{font-size:10.5px}.chip .dot{width:30px;height:30px;border-radius:10px}
+  .chip.c1{margin-left:calc(var(--adw)*.1);top:13%}.chip.c2{margin-right:calc(var(--adw)*.12);top:44%}.chip.c3{margin-left:calc(var(--adw)*.06);top:72%}
+}
+
+/* شريط متحرّك: لمن الدفتر */
+.marq{background:#fff;border-bottom:1px solid var(--line);padding:18px 0;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+.marq .tr{display:flex;gap:46px;width:max-content;animation:slide 46s linear infinite}
+.marq span{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink2);white-space:nowrap}
+.marq span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+@keyframes slide{to{transform:translateX(50%)}}
+
+/* ── الأقسام ── */
+section{padding-block:clamp(70px,8vw,130px);scroll-margin-top:72px}
+.soft{background:var(--bg)}
+.head{text-align:center;max-width:1060px;margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:var(--blue-d);background:var(--ice);border:1px solid #DBEAFE;border-radius:999px;padding:6px 16px}
+.eyebrow.v{color:var(--blue-d);background:var(--ice);border-color:#DBEAFE}
+.eyebrow.d{color:#BFDBFE;background:rgba(147,197,253,.12);border-color:rgba(147,197,253,.3)}
+h2{font-size:clamp(30px,4.2vw,62px);line-height:1.28;font-weight:900;letter-spacing:-.4px;margin-top:16px;text-wrap:balance}
+.sub{font-size:clamp(17.5px,1.5vw,21px);color:var(--mut);margin-top:14px;text-wrap:balance}
+
+/* الطرفان يريان الحساب */
+.both{margin-top:clamp(36px,4vw,60px);border-radius:36px;color:#fff;padding:clamp(30px,4.5vw,76px);position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(900px 500px at 100% 0%,rgba(59,130,246,.5),transparent 60%),linear-gradient(135deg,#0B1220,#172554)}
+.both::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.6px) 0 0/24px 24px;opacity:.6}
+.both .grid{display:grid;gap:40px;align-items:center}.both .grid>*{min-width:0}
+.both h3{font-size:clamp(26px,3.3vw,48px);font-weight:900;line-height:1.35}
+.both p{color:#CBD5E1;margin-top:14px;font-size:clamp(17px,1.4vw,20px)}
+.both ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.both li{display:flex;gap:11px;align-items:flex-start;color:#E2E8F0;font-size:clamp(16.5px,1.25vw,18.5px)}
+.both li svg{color:#93C5FD;margin-top:6px}
+.duo{display:flex;justify-content:center;align-items:center;gap:10px;perspective:1600px}
+.duo .device{--dw:clamp(96px,calc((100vw - 156px)/2),230px)}
+.duo .device.m{transform:rotateY(16deg)}
+.duo .device.c{transform:rotateY(-16deg)}
+.sync{width:clamp(36px,6vw,96px);flex:none;display:grid;gap:6px;justify-items:center;color:#93C5FD;font-size:12.5px;font-weight:800}
+.sync .wire{width:100%;height:3px;border-radius:3px;background:rgba(147,197,253,.25);position:relative;overflow:hidden}
+.sync .wire::after{content:"";position:absolute;inset-block:0;width:40%;border-radius:3px;background:linear-gradient(90deg,transparent,#93C5FD,transparent);animation:flow 1.8s linear infinite}
+@keyframes flow{from{inset-inline-start:100%}to{inset-inline-start:-40%}}
+@media (min-width:1000px){.both .grid{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,90px)}.duo .device{--dw:clamp(138px,19vw,270px)}}
+.acct{background:#F8FAFC;color:var(--ink);padding:calc(var(--dw)*.05) calc(var(--dw)*.06) calc(var(--dw)*.07);font-size:calc(var(--dw)*.052);line-height:1.5;text-align:start}
+.acct .url{background:#E2E8F0;border-radius:99px;padding:calc(var(--dw)*.014) calc(var(--dw)*.05);font-size:calc(var(--dw)*.042);color:var(--mut);direction:ltr;text-align:center;font-weight:700}
+.acct .shop{display:flex;align-items:center;gap:calc(var(--dw)*.03);font-weight:800;margin-top:calc(var(--dw)*.06)}
+.acct .shop .mark{width:calc(var(--dw)*.13);height:calc(var(--dw)*.13);border-radius:calc(var(--dw)*.035);box-shadow:none}
+.acct .shop .mark svg{width:62%;height:62%}
+.acct .bal{background:#fff;border:1px solid var(--line);border-radius:calc(var(--dw)*.06);padding:calc(var(--dw)*.045) calc(var(--dw)*.055);margin-top:calc(var(--dw)*.05)}
+.acct .bal small{display:block;color:var(--mut);font-size:calc(var(--dw)*.044)}
+.acct .bal strong{font-size:calc(var(--dw)*.13);font-weight:900;color:var(--red);line-height:1.25}
+.acct .row{display:grid;grid-template-columns:auto 1fr auto;gap:calc(var(--dw)*.03);align-items:center;padding:calc(var(--dw)*.034) 0;border-bottom:1px solid var(--line);font-weight:700}
+.acct .row span{color:var(--mut);font-weight:600;font-size:calc(var(--dw)*.044)}
+.acct .row .p{color:#059669}.acct .row .d{color:#DC2626}
+.acct .open{margin-top:calc(var(--dw)*.06);background:var(--blue);color:#fff;border-radius:calc(var(--dw)*.05);text-align:center;padding:calc(var(--dw)*.036);font-weight:800}
+
+/* ══════════ جولة في التطبيق: هاتف ثابت تتبدّل شاشته مع التمرير ══════════ */
+.story{position:relative;padding-block:0;color:#fff;background:linear-gradient(180deg,#0B1220 0%,#0E1A3A 50%,#0B1220 100%)}
+.story .intro{text-align:center;padding-top:clamp(70px,8vw,120px)}
+.story .intro .sub{color:#94A3B8}
+.story .grid{display:grid}
+.pin{position:sticky;top:72px;z-index:2;display:grid;place-items:center;padding:14px 0 40px;perspective:1800px;
+  background:linear-gradient(180deg,#0B1220 0,#0B1220 calc(100% - 30px),rgba(11,18,32,0))}
+.pin .glow{position:absolute;z-index:-1;width:min(86%,560px);aspect-ratio:1;border-radius:50%;filter:blur(90px);opacity:.5;background:var(--sg,#2563EB);transition:background .9s var(--ease)}
+.pin{--pdw:min(46vw,210px)}
+.pin .device{--dw:var(--pdw);transform:translateY(var(--pf,0px)) rotateX(calc(5deg + var(--px,0deg))) rotateY(calc(-11deg + var(--py,0deg)));transition:transform .3s linear}
+.pin .floor{position:absolute;z-index:-1;bottom:22px;left:50%;width:calc(var(--pdw)*1.1);height:34px;margin-left:calc(var(--pdw)*-.55);border-radius:50%;background:radial-gradient(closest-side,rgba(59,130,246,.75),transparent);filter:blur(10px)}
+.acc{position:absolute;z-index:3;top:60%;right:calc(50% + var(--pdw)*.3);background:#fff;color:var(--ink);border-radius:20px;padding:12px 16px;display:flex;gap:11px;align-items:center;text-align:start;white-space:nowrap;
+  box-shadow:0 30px 60px -24px rgba(2,6,23,.8);font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(18px) scale(.9);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.acc.on{opacity:1;transform:none;transition-delay:.25s}
+.acc small{display:block;color:var(--mut);font-size:12px;font-weight:600}.acc strong{font-weight:800}
+.acc .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(145deg,#3B82F6,#1D4ED8)}
+@media (max-width:899px){.story{background:#0B1220}.acc{right:auto;left:3%;top:54%;font-size:12.5px;padding:9px 12px;border-radius:16px}.acc .dot{width:32px;height:32px;border-radius:10px}.acc small{font-size:11px}}
+.shots{position:relative;aspect-ratio:730/1480;background:#F8FAFC}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(12%) scale(1.02);transition:opacity .55s var(--ease),transform .85s var(--ease)}
+.shots img.on{opacity:1;transform:none}
+.shots img.past{opacity:0;transform:translateY(-9%) scale(.97)}
+html:not(.js) .shots img:first-child{opacity:1;transform:none}
+.story[data-step="1"]{--sg:#2563EB}.story[data-step="1"] .pin .device{--top:#1E293B;--sbc:#fff}
+.story[data-step="2"]{--sg:#3B82F6}.story[data-step="3"]{--sg:#1D4ED8}.story[data-step="4"]{--sg:#60A5FA}.story[data-step="5"]{--sg:#2563EB}
+.dots{display:none}
+.panel{min-height:74vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh;opacity:.3;transition:opacity .5s var(--ease)}
+.panel.on{opacity:1}
+.panel .n{font-weight:900;font-size:15px;color:#93C5FD;letter-spacing:1px}
+.panel h3{font-size:clamp(27px,3.6vw,54px);font-weight:900;line-height:1.3;margin-top:8px}
+.panel p{color:#CBD5E1;font-size:clamp(17px,1.5vw,21px);margin-top:12px;max-width:27em}
+.panel ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.panel li{display:flex;gap:10px;align-items:flex-start;color:#E2E8F0;font-size:clamp(16px,1.2vw,18px)}
+.panel li svg{color:#93C5FD;margin-top:6px}
+.panel .plan-tag{align-self:flex-start;margin-top:14px;font-size:13px;font-weight:800;color:#BFDBFE;background:rgba(59,130,246,.2);border:1px solid rgba(147,197,253,.4);border-radius:999px;padding:3px 13px}
+@media (min-width:900px){
+  .story .grid{grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,120px);align-items:start}
+  .pin{top:72px;height:calc(100vh - 72px);padding:0;background:none}
+  .pin .floor{bottom:3%}
+  .pin{--pdw:min(clamp(250px,23vw,350px),calc((100vh - 140px)/2.27))}
+  .panel{min-height:100vh;justify-content:center;padding-bottom:0}
+  .dots{display:grid;gap:10px;position:absolute;inset-inline-end:-2%;top:50%;transform:translateY(-50%)}
+  .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .4s,transform .4s}
+  .story[data-step="1"] .dots i:nth-child(1),.story[data-step="2"] .dots i:nth-child(2),.story[data-step="3"] .dots i:nth-child(3),
+  .story[data-step="4"] .dots i:nth-child(4),.story[data-step="5"] .dots i:nth-child(5){background:#fff;transform:scale(1.5)}
+}
+
+/* ══════════ المزايا: شبكة بطاقات بمقاسات مختلفة ══════════ */
+.bento{display:grid;gap:18px;margin-top:clamp(36px,4vw,60px)}
+.bx{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,2.2vw,34px);position:relative;overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.bx:hover{transform:translateY(-6px);border-color:#BFDBFE;box-shadow:0 40px 60px -42px rgba(37,99,235,.6)}
+.bx h3{font-size:clamp(19px,1.6vw,24px);font-weight:900;line-height:1.45}
+.bx p{color:var(--mut);font-size:16.5px;margin-top:6px}
+.bx .t{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px}
+.bx .viz{margin-top:auto;padding-top:22px}
+.bx.big{color:#fff;border-color:transparent;background:radial-gradient(700px 420px at 0% 100%,rgba(96,165,250,.55),transparent 60%),linear-gradient(140deg,#1D4ED8,#1E3A8A)}
+.bx.big p{color:#DBEAFE}
+.bx.big h3{font-size:clamp(23px,2.3vw,34px)}
+.t.blue,.t.green,.t.amber,.t.violet,.t.rose,.t.cyan,.t.slate{background:linear-gradient(145deg,#EFF6FF,#DBEAFE);color:#1D4ED8}
+.pcsec .t{background:rgba(147,197,253,.16);color:#93C5FD}
+.t.glass{background:rgba(255,255,255,.16);color:#fff}
+@media (min-width:700px){.bento{grid-template-columns:repeat(2,1fr)}.bx.big{grid-column:span 2}}
+@media (min-width:1100px){
+  .bento{grid-template-columns:repeat(12,1fr);gap:22px}
+  .bx{grid-column:span 4}
+  .bx.big{grid-column:span 7;grid-row:span 2}
+  .bx.w5{grid-column:span 5}
+}
+/* مشاهد صغيرة داخل البطاقات */
+.msg{display:grid;gap:12px;max-width:520px}
+.msg .bubble{justify-self:start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:20px 20px 20px 6px;padding:12px 16px;font-size:15.5px;line-height:1.7}
+.msg .bubble u{color:#BFDBFE;text-underline-offset:3px;direction:ltr;unicode-bidi:isolate}
+.msg .mini{justify-self:end;width:min(100%,330px);background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;box-shadow:0 30px 50px -30px rgba(2,6,23,.7)}
+.msg .mini small{color:var(--mut);font-size:13px;display:block}
+.msg .mini strong{font-size:34px;font-weight:900;color:var(--red);line-height:1.2}
+.msg .mini div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:14.5px;font-weight:700}
+.msg .mini div>span:last-child{color:#059669}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two span{display:grid;place-items:center;min-height:54px;border-radius:16px;color:#fff;font-weight:800;font-size:17px}
+.two .d{background:linear-gradient(180deg,#F87171,#EF4444)}.two .p{background:linear-gradient(180deg,#34D399,#10B981)}
+.notes{display:grid;gap:8px}
+.notes div{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:14.5px;font-weight:700}
+.notes .mark{width:32px;height:32px;border-radius:10px;box-shadow:none}.notes .mark svg{width:19px;height:19px}
+.notes small{display:block;color:var(--mut);font-weight:600;font-size:12.5px}
+.notes div+div{margin-inline-start:16px;opacity:.75}
+.curs{display:flex;flex-wrap:wrap;gap:8px}
+.curs span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 14px;font-weight:800;font-size:15px}
+.curs span.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.late{display:grid;gap:8px}
+.late div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ice);border:1px solid #DBEAFE;border-radius:14px;padding:9px 13px;font-weight:800;font-size:15px}
+.late small{color:var(--blue-d);font-weight:700;font-size:13px}
+
+/* بطاقات المحاسبة */
+.cards{display:grid;gap:18px;margin-top:clamp(36px,4vw,56px)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;position:relative;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-5px);border-color:#BFDBFE;box-shadow:0 30px 50px -34px rgba(37,99,235,.55)}
+.card .t{width:50px;height:50px;border-radius:15px;display:grid;place-items:center}
+.card h3{font-size:clamp(19px,1.5vw,22px);font-weight:800;margin-top:16px;line-height:1.5}
+.card p{color:var(--mut);font-size:16.5px;margin-top:4px}
+@media (min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.cards{grid-template-columns:repeat(3,1fr);gap:22px}}
+
+/* ══════════ الحاسوب: قسم داكن ولابتوب يُفتح مع التمرير ══════════ */
+.pcsec{color:#fff;overflow-x:clip;background:radial-gradient(1100px 600px at 50% 0%,rgba(59,130,246,.4),transparent 62%),linear-gradient(180deg,#0B1220,#0F1B3D)}
+.pcsec .sub{color:#B6C2DB}
+.pcstage{margin-top:clamp(40px,5vw,76px)}
+.pcpin{position:relative;display:grid;place-items:center;perspective:2600px}
+.pcglow{position:absolute;z-index:0;bottom:2%;left:50%;width:74%;height:90px;margin-left:-37%;border-radius:50%;background:radial-gradient(closest-side,rgba(59,130,246,.8),transparent);filter:blur(26px);opacity:var(--lg,1)}
+.laptop{position:relative;z-index:1;width:min(100%,1180px);transform-style:preserve-3d;transform:translateY(var(--ly,0px)) scale(var(--ls,1)) rotateX(var(--lt,0deg));will-change:transform}
+.js .pcstage.scrub{height:250vh}
+.js .pcstage.scrub .pcpin{position:sticky;top:72px;height:calc(100vh - 72px)}
+.js .pcstage.scrub .laptop{width:min(100%,1180px,calc((100vh - 200px)*1.62))}
+.lid{transform-origin:50% 100%;transform:rotateX(var(--lid,0deg));background:linear-gradient(180deg,#27324D,#0B1220);border-radius:22px 22px 4px 4px;padding:1.8% 1.8% 2.2%;
+  box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 60px 120px -50px rgba(37,99,235,.55)}
+.lid .scr{position:relative;border-radius:10px;overflow:hidden;background:#fff}
+.lid .scr::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 32%);pointer-events:none}
+.lid .scr::before{content:"";position:absolute;inset:0;z-index:2;background:#0B1220;opacity:var(--lo,0);pointer-events:none}
+.lid .scr .bar{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#E2E8F0;direction:ltr}
+.lid .scr .bar i{width:10px;height:10px;border-radius:50%;background:#94A3B8}
+.lid .scr .bar b{margin-left:10px;background:#fff;border-radius:99px;padding:1px 16px;font-size:13px;font-weight:700;color:var(--ink2)}
+.base{position:relative;height:20px;width:112%;margin-inline-start:-6%;border-radius:2px 2px 20px 20px;background:linear-gradient(180deg,#E2E8F0,#94A3B8);box-shadow:0 40px 60px -24px rgba(0,0,0,.7)}
+.base::before{content:"";position:absolute;top:0;left:50%;width:15%;height:8px;margin-left:-7.5%;border-radius:0 0 10px 10px;background:#CBD5E1}
+.pcpoints{display:grid;gap:16px;margin-top:clamp(40px,5vw,70px)}
+.gcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px 22px;backdrop-filter:blur(6px);transition:transform .3s var(--ease),background .3s}
+.gcard:hover{transform:translateY(-5px);background:rgba(255,255,255,.1)}
+.gcard .t{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
+.gcard h3{font-size:19px;font-weight:800;margin-top:14px;line-height:1.5}
+.gcard p{color:#B6C2DB;font-size:16px;margin-top:4px}
+@media (min-width:700px){.pcpoints{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.pcpoints{grid-template-columns:repeat(4,1fr);gap:20px}}
+.kbd{display:inline-block;min-width:28px;padding:0 8px;border:1px solid rgba(255,255,255,.3);border-bottom-width:2.5px;border-radius:7px;background:rgba(255,255,255,.1);font:700 13px/1.7 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:center;color:#fff}
+
+/* كيف يعمل */
+.tracks{display:grid;gap:20px;margin-top:clamp(36px,4vw,56px)}
+.track{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(26px,3vw,44px)}
+.track h3{display:flex;align-items:center;gap:12px;font-size:clamp(21px,1.8vw,26px);font-weight:900}
+.track ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px;counter-reset:s}
+.track li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;color:var(--mut);font-size:16.5px}
+.track li::before{content:counter(s);width:44px;height:44px;border-radius:14px;background:var(--ice);color:var(--blue-d);display:grid;place-items:center;font:900 19px/1 var(--f)}
+.track li b{display:block;color:var(--ink);font-weight:800;font-size:17.5px}
+@media (min-width:900px){.tracks{grid-template-columns:repeat(2,1fr);gap:24px}}
+
+/* الأسعار */
+.switch{display:inline-flex;margin-top:28px;padding:5px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -24px rgba(15,23,42,.5)}
+.switch button{font:800 15.5px/1 var(--f);color:var(--mut);background:transparent;border:0;padding:12px 22px;border-radius:12px;cursor:pointer;transition:background .2s,color .2s}
+.switch button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.switch small{font-size:12.5px;font-weight:800;margin-inline-start:8px;color:var(--blue-d)}
+.switch button[aria-pressed="true"] small{color:#DBEAFE}
+.plans{display:grid;gap:22px;margin-top:40px;align-items:stretch;text-align:start}
+.plan{background:#fff;border:1px solid var(--line);border-radius:30px;padding:clamp(28px,2.6vw,42px);display:flex;flex-direction:column;position:relative;transition:transform .3s var(--ease),box-shadow .3s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 40px 60px -44px rgba(15,23,42,.6)}
+.plan h3{font-size:clamp(22px,1.8vw,27px);font-weight:900}
+.plan .for{color:var(--mut);font-size:16px;margin-top:2px;min-height:3.2em}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.price strong{font-size:clamp(54px,4.6vw,72px);line-height:1.1;font-weight:900;letter-spacing:-1px}
+.price span{color:var(--mut);font-size:16px;font-weight:600}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px;font-size:16.5px}
+.plan li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;color:var(--ink2)}
+.plan li svg{width:20px;height:20px;color:var(--blue);margin-top:6px;stroke-width:2.4}
+.plan li b{font-weight:800;color:var(--ink)}
+.plan .btn{margin-top:auto}
+.plan.best{color:#fff;border-color:transparent;background:radial-gradient(500px 300px at 100% 0%,rgba(96,165,250,.5),transparent 60%),linear-gradient(150deg,#1E3A8A,#0B1220);box-shadow:0 40px 70px -40px rgba(30,58,138,.9)}
+.plan.best .for,.plan.best .price span{color:#BFDBFE}
+.plan.best li{color:#DBEAFE}.plan.best li b{color:#fff}.plan.best li svg{color:#93C5FD}
+.tagb{position:absolute;top:-14px;inset-inline-start:30px;background:linear-gradient(90deg,#60A5FA,#2563EB);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:4px 14px;box-shadow:0 10px 20px -10px rgba(37,99,235,.9)}
+.fine{font-size:15px;color:var(--mut);margin-top:26px}
+@media (min-width:920px){.plans{grid-template-columns:repeat(3,1fr);gap:24px}}
+
+.safe{display:grid;gap:18px;margin-top:clamp(34px,4vw,54px)}
+@media (min-width:820px){.safe{grid-template-columns:repeat(3,1fr);gap:22px}}
+
+.faq{margin:clamp(34px,4vw,54px) auto 0;max-width:980px;display:grid;gap:12px;text-align:start}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:20px;transition:border-color .2s,box-shadow .2s}
+.faq details[open]{border-color:#BFDBFE;box-shadow:0 24px 40px -34px rgba(37,99,235,.6)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:800;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:11px;height:11px;border-inline-end:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(45deg);transition:transform .25s;flex:none;margin-top:-5px}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:5px}
+.faq p{color:var(--mut);padding:0 24px 22px}
+
+/* التنزيل */
+.get{position:relative;overflow:hidden;isolation:isolate;border-radius:38px;color:#fff;padding:clamp(34px,5vw,84px);display:grid;gap:36px;
+  background:radial-gradient(900px 480px at 0% 0%,rgba(147,197,253,.55),transparent 60%),linear-gradient(135deg,#1E40AF,#2563EB 55%,#3B82F6);box-shadow:0 60px 100px -56px rgba(37,99,235,.9)}
+.get::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px) 0 0/26px 26px;opacity:.7}
+.get h2{margin-top:0}
+.get p{color:#DBEAFE;font-size:clamp(17.5px,1.4vw,20px);margin-top:12px;max-width:30em}
+.get ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+.get li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;font-size:16.5px;color:#DBEAFE;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:16px 18px}
+.get li::before{content:counter(s);width:46px;height:46px;border-radius:14px;background:#fff;color:var(--blue-d);display:grid;place-items:center;font:900 20px/1 var(--f)}
+.get li b{display:block;color:#fff;font-weight:800;font-size:17.5px}
+.get .meta{font-size:14.5px;color:#BFDBFE;margin-top:16px}
+@media (min-width:920px){.get{grid-template-columns:1.05fr .95fr;gap:clamp(40px,5vw,90px);align-items:center}}
+
+footer{background:var(--navy);color:#94A3B8;padding-block:64px 36px;font-size:15.5px}
+footer .wrap{display:grid;gap:36px}
+footer .brand{color:#fff}
+footer h4{margin:0 0 12px;color:#fff;font-size:16px;font-weight:800}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a{text-decoration:none;transition:color .2s}
+footer a:hover{color:#fff}
+footer .cols{display:grid;gap:28px;grid-template-columns:repeat(2,1fr)}
+footer .end{border-top:1px solid #1E293B;padding-top:22px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (min-width:820px){footer .wrap{grid-template-columns:1.2fr 1.8fr}footer .cols{grid-template-columns:repeat(3,1fr)}footer .end{grid-column:1/-1}}
+
+@media (max-width:560px){
+  .brand{font-size:18px;gap:9px}.mark{width:36px;height:36px;border-radius:11px}.mark svg{width:22px;height:22px}
+  .top .wrap{gap:8px;min-height:66px}.top .btn-sm{padding:0 12px;font-size:14px;gap:7px}.top .btn-sm svg{width:19px;height:19px}
+  .pill{font-size:12.5px;padding:7px 13px;gap:4px 9px}.pill span+span::before{margin-inline-end:9px}
+  .pin{top:66px}
+}
+/* الهواتف الضيّقة: الترويسة لا تتجاوز عرض الشاشة */
+@media (max-width:420px){
+  :root{--pad:16px}
+  .top .wrap{gap:6px}.brand{font-size:17px;gap:8px}.top .btn-sm{padding:0 11px}.top .btn-sm svg{display:none}.burger{width:42px;height:42px}
+}
+@media (max-width:350px){
+  :root{--pad:14px}
+  .brand{font-size:16.5px;gap:7px}.mark{width:32px;height:32px;border-radius:10px}.mark svg{width:20px;height:20px}
+  .top .btn-sm .xw{display:none}.top .btn-sm{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .slot .device,.js .chip{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<div dir="rtl" style="direction:rtl;text-align:right;background:#FFFFFF">
 
-<header style="position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #E2E8F0">
-  <div style="max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px">
-    <a href="#top" onclick="showPage('home');return false" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F172A">
-      <img class="slot" src="images/logo-nav.png" alt="الشعار" data-ph="الشعار" onerror="this.classList.add('missing')" style="border-radius:12px;width:40px;height:40px;flex:0 0 auto">
-      <span style="font-size:19px;font-weight:800">تطبيق الدفتر</span>
-    </a>
-    <nav style="display:none;gap:26px;margin-inline-start:auto;font-size:15px;font-weight:600" data-nav="desktop">
-      <a href="#features" style="color:#475569;text-decoration:none">المزايا</a>
-      <a href="#how" style="color:#475569;text-decoration:none">كيف يعمل</a>
-      <a href="#pricing" style="color:#475569;text-decoration:none">الأسعار</a>
-      <a href="#faq" style="color:#475569;text-decoration:none">الأسئلة الشائعة</a>
-      <a href="#contact" style="color:#475569;text-decoration:none">تواصل</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="book" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.63,2.95H8.51C10.2,2.95 11.5,3.7 12,4.7C12.5,3.7 13.8,2.95 15.49,2.95H21.37Q22,2.95 22,3.58V17.72Q22,18.35 21.37,18.35H14.7C13.7,18.35 12.905,19.1 12.905,20.09V20.15A0.905,0.905 0 0 1 11.095,20.15V20.09C11.095,19.1 10.3,18.35 9.3,18.35H2.63Q2,18.35 2,17.72V3.58Q2,2.95 2.63,2.95ZM3.81,4.76H8.51C9.9,4.76 11.095,5.9 11.095,7.24V17.08C10.6,16.75 9.95,16.54 9.3,16.54H3.81ZM20.19,4.76H15.49C14.1,4.76 12.905,5.9 12.905,7.24V17.08C13.4,16.75 14.05,16.54 14.7,16.54H20.19Z"/></symbol>
+    <symbol id="sbi" viewBox="0 0 62 14"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/><path d="M30 3.2c2.6 0 4.9 1 6.6 2.7l-1.5 1.5A7.2 7.2 0 0030 5.3c-2 0-3.8.8-5.1 2.1l-1.5-1.5A9.3 9.3 0 0130 3.2zm0 4.2c1.4 0 2.7.6 3.6 1.5L30 12.500l-3.600-3.600c.9-.9 2.200-1.500 3.600-1.500z"/><rect x="42" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="44" y="3.5" width="11" height="7" rx="1.5"/><rect x="60" y="5" width="2" height="4" rx="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.2-1 10-10a2.1 2.1 0 00-3-3l-10 10L4 20zM13.5 7.5l3 3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.9-1.4-1.4-2.5-1.4-1.5 0-2.6.8-2.6 2s1 1.800 2.600 2.100c1.700.3 2.700.9 2.700 2.200s-1.200 2.100-2.700 2.100c-1.200 0-2.200-.6-2.700-1.500M12 6v1.800M12 16.200V18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5M12 14.5v2.500"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4 4 0 01-.6-7.950A5.500 5.500 0 0117 9.200a4.600 4.600 0 01.4 9.200H7z"/><path d="M12 12v5m0-5l-2 2m2-2l2 2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.500 2h-15l1.500-2zM10 20.500a2 2 0 004 0"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 9.5a11.500 11.500 0 0116 0M7 13a7 7 0 0110 0M10 16.500a3 3 0 014 0M12 19.500h.01"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M8 8v8M11 8v8M14 8v8M17 8v8"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4-8-4zM4 8v8l8 4 8-4V8M12 12v8"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9.5h3.5L20 13v3h-6M7 16a2 2 0 104 0M15 16a2 2 0 104 0"/></symbol>
+    <symbol id="i-safe" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="14" cy="12" r="2.5"/><path d="M8 9v6M7 19v1.5M17 19v1.500"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16M7 16v-4M12 16V7M17 16v-7"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.500 0 0111 0M16 6.500a2.800 2.800 0 010 5.500M17 14.500c2 .5 3.500 2.200 3.500 4.500"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.500 17.500H20V20h-2.500zM17.500 14H20M14 17.500V20"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10.5h.01M10.5 10.500h.01M14 10.500h.01M17 10.500h.01M8 14h8"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9.5l1.5-5h13l1.500 5M4 9.500v10h16v-10M4 9.500c0 1.400 1.200 2.500 2.700 2.500s2.600-1.100 2.600-2.500c0 1.400 1.200 2.500 2.700 2.500s2.700-1.100 2.700-2.500c0 1.400 1.100 2.500 2.600 2.500S20 10.900 20 9.500M10 19.500v-4h4v4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.500c0 4.300-2.900 7.600-7 9-4.100-1.400-7-4.700-7-9V6l7-2.500zM9 12l2.200 2.200L15.200 10"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13M10 11v6M14 11v6"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="تطبيق الدفتر — الصفحة الرئيسيّة"><span class="mark"><svg><use href="#book"/></svg></span>تطبيق الدفتر</a>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#accounting">المحاسبة</a>
+      <a href="#tour">جولة</a>
+      <a href="#features">المزايا</a>
+      <a href="#pc">على الحاسوب</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">الأسئلة</a>
     </nav>
-    <a href="downloads/daftar-latest.apk" style="margin-inline-start:auto;display:none;align-items:center;gap:8px;background:linear-gradient(135deg,#1D4ED8,#3B82F6);color:#fff;padding:11px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 16px rgba(37,99,235,.28)" data-nav="cta">تحميل التطبيق</a>
-    <button onclick="toggleMenu()" aria-label="القائمة" style="margin-inline-start:auto;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid #E2E8F0;background:#fff;color:#0F172A;cursor:pointer" data-nav="burger">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-    </button>
-  </div>
-  <div style="height:3px;background:transparent"><div data-scrollbar style="height:3px;width:0;background:linear-gradient(90deg,#1D4ED8,#3B82F6,#10B981);border-radius:0 3px 3px 0;transition:width .12s linear"></div></div>
-  <div id="mobileMenu" hidden>
-    <div style="border-top:1px solid #E2E8F0;background:#fff;padding:10px 24px 18px;display:flex;flex-direction:column;gap:4px;font-weight:600">
-      <a href="#features" onclick="closeMenu()" style="padding:10px 0;color:#334155;text-decoration:none">المزايا</a>
-      <a href="#how" onclick="closeMenu()" style="padding:10px 0;color:#334155;text-decoration:none">كيف يعمل</a>
-      <a href="#pricing" onclick="closeMenu()" style="padding:10px 0;color:#334155;text-decoration:none">الأسعار</a>
-      <a href="#faq" onclick="closeMenu()" style="padding:10px 0;color:#334155;text-decoration:none">الأسئلة الشائعة</a>
-      <a href="#contact" onclick="closeMenu()" style="padding:10px 0;color:#334155;text-decoration:none">تواصل</a>
-      <a href="downloads/daftar-latest.apk" style="margin-top:8px;text-align:center;background:linear-gradient(135deg,#1D4ED8,#3B82F6);color:#fff;padding:13px;border-radius:14px;font-weight:700;text-decoration:none">⬇️ تحميل التطبيق</a>
+    <div class="acts">
+      <a class="btn btn-line btn-sm pcbtn" href="pc/"><svg class="i"><use href="#i-pc"/></svg>الدخول من الحاسوب</a>
+      <a class="btn btn-blue btn-sm" data-apk href="#download" aria-label="تحميل التطبيق"><svg class="i"><use href="#i-down"/></svg><span>تحميل<span class="xw">&nbsp;التطبيق</span></span></a>
+      <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg></button>
     </div>
+  </div>
+  <div class="menu" id="menu">
+    <a href="#tour">جولة في التطبيق</a>
+    <a href="#features">المزايا</a>
+    <a href="#accounting">المحاسبة</a>
+    <a href="#pc">على الحاسوب</a>
+    <a href="#pricing">الأسعار</a>
+    <a href="#faq">الأسئلة الشائعة</a>
+    <a class="hl" href="pc/"><svg class="i"><use href="#i-pc"/></svg>الدخول من الحاسوب</a>
   </div>
 </header>
 
-<div id="page-home" class="page">
 <main id="top">
 
-  <section style="position:relative;overflow:hidden;background:linear-gradient(160deg,#1D4ED8 0%,#2563EB 45%,#3B82F6 100%);color:#fff">
-    <div style="max-width:1160px;margin:0 auto;padding:56px 24px 64px;display:grid;grid-template-columns:1fr;gap:44px;align-items:center" data-cols="1.05fr .95fr">
-      <div style="animation:riseIn .6s ease both">
-        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:20px">مجاني للبدء • يعمل بدون إنترنت • يدعم العربية</div>
-        <h1 style="margin:0 0 16px;font-size:clamp(32px,5.6vw,52px);font-weight:800;letter-spacing:-1px">دفترك ودفتر زبونك<br />في مكان واحد</h1>
-        <p style="margin:0 0 20px;font-size:clamp(16px,2.2vw,19px);color:rgba(255,255,255,.9);max-width:560px">تطبيق الدفتر — التاجر يسجّل الديون، والزبون يرى ما عليه بنفسه، لحظياً وبدقّة. ودّع الأوراق والخلافات.</p>
-        <div style="background:rgba(15,23,42,.28);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px 18px;max-width:560px;margin-bottom:28px">
-          <span style="display:block;font-size:12px;font-weight:700;color:#A7F3D0;margin-bottom:4px">الميزة التي تميّزنا</span>
-          <span style="font-size:16px;font-weight:600">التاجر وزبونه على <strong style="color:#fff">نفس الصفحة</strong> — كل طرف يرى الحساب بنفسه، فلا نسيان ولا خلاف.</span>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a href="downloads/daftar-latest.apk" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1D4ED8;padding:15px 26px;border-radius:16px;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 10px 24px rgba(15,23,42,.22)">⬇️ تحميل التطبيق</a>
-          <a href="TELEGRAM_URL" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:15px 26px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none">قناة تيليغرام</a>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:center;align-items:flex-end;gap:18px;animation:riseIn .8s ease both">
-        <div style="text-align:center">
-          <div style="width:min(210px,38vw);aspect-ratio:9/19;border-radius:34px;background:#0F172A;padding:8px;box-shadow:0 24px 50px rgba(15,23,42,.35);animation:floatY 7s ease-in-out infinite">
-            <div style="position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:#F8FAFC">
-              <img class="slot" src="images/hero-merchant.png" alt="شاشة التاجر — قائمة الزبائن" data-ph="شاشة التاجر — قائمة الزبائن" onerror="this.classList.add('missing')" style="border-radius:18px;">
-            </div>
-          </div>
-          <span style="display:block;margin-top:10px;font-size:13px;font-weight:700;color:rgba(255,255,255,.85)">شاشة التاجر</span>
-        </div>
-        <div style="text-align:center;padding-bottom:26px">
-          <div style="width:min(190px,34vw);aspect-ratio:9/19;border-radius:32px;background:#0F172A;padding:8px;box-shadow:0 18px 40px rgba(15,23,42,.3);animation:floatY 7s ease-in-out 1.1s infinite">
-            <div style="position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#F8FAFC">
-              <img class="slot" src="images/hero-customer.png" alt="شاشة الزبون — ديونه لدى المحلات" data-ph="شاشة الزبون — ديونه لدى المحلات" onerror="this.classList.add('missing')" style="border-radius:18px;">
-            </div>
-          </div>
-          <span style="display:block;margin-top:10px;font-size:13px;font-weight:700;color:#A7F3D0">شاشة الزبون</span>
-        </div>
-      </div>
+<!-- ══════════ الواجهة ══════════ -->
+<div class="hero" id="hero">
+  <div class="wrap copy">
+    <p class="pill"><b></b><span>الإصدار 2.0</span><span>جديد: محاسبة المتجر ونقطة البيع</span></p>
+    <h1>دفتر ديونك ومحاسبة متجرك <br><em>في تطبيق واحد</em></h1>
+    <p class="lead">سجّل ديون زبائنك فيرون حساباتهم بأنفسهم. وبِع بالباركود، وتابع مخزونك وصندوقك وأرباحك، على الهاتف والحاسوب.</p>
+    <div class="cta">
+      <a class="btn btn-white" data-apk href="#download"><svg class="i"><use href="#i-down"/></svg>تحميل التطبيق لأندرويد</a>
+      <a class="btn btn-glass" href="pc/"><svg class="i"><use href="#i-pc"/></svg>الدخول من الحاسوب</a>
     </div>
-  </section>
-
-  <section id="about" style="background:#fff">
-    <div style="max-width:900px;margin:0 auto;padding:64px 24px 8px;text-align:center">
-      <h2 style="margin:0 0 16px;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.5px">ما هو تطبيق الدفتر؟</h2>
-      <p style="margin:0 auto;font-size:17px;color:#475569;max-width:760px">الدفتر تطبيق محاسبة عربي بسيط بميزة فريدة: <strong style="color:#1E293B">الطرفان يريان الحساب</strong>. التاجر يسجّل ديون زبائنه ودفعاتهم، والزبون يفتح التطبيق فيرى ما عليه لكل محل — فلا نسيان ولا خلاف. والأرصدة تُحسب تلقائياً بدقّة، ويعمل بدون إنترنت. كل ذلك بواجهة سهلة تناسب الجميع.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:32px;text-align:right" data-reveal-group="up">
-        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:18px;padding:18px">
-          <span style="display:block;font-weight:700;color:#0F172A;margin-bottom:2px">أرصدة دقيقة</span>
-          <span style="font-size:14px;color:#64748B">الحساب يتحدّث فوراً مع كل عملية.</span>
-        </div>
-        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:18px;padding:18px">
-          <span style="display:block;font-weight:700;color:#0F172A;margin-bottom:2px">تقارير جاهزة</span>
-          <span style="font-size:14px;color:#64748B">كشف حساب PDF لكل زبون بضغطة.</span>
-        </div>
-        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:18px;padding:18px">
-          <span style="display:block;font-weight:700;color:#0F172A;margin-bottom:2px">بدون إنترنت</span>
-          <span style="font-size:14px;color:#64748B">اعمل دائماً، والمزامنة تلقائية.</span>
-        </div>
-        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:18px;padding:18px">
-          <span style="display:block;font-weight:700;color:#0F172A;margin-bottom:2px">عربي بالكامل</span>
-          <span style="font-size:14px;color:#64748B">واجهة واضحة تناسب كل الأعمار.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding:64px 0">
-    <div style="max-width:1160px;margin:0 auto;padding:0 24px">
-      <div style="background:linear-gradient(150deg,#0F172A 0%,#1E293B 60%,#1D4ED8 140%);border-radius:28px;padding:clamp(26px,4vw,48px);color:#fff;display:grid;grid-template-columns:1fr;gap:36px;align-items:center" data-cols="1fr .85fr" data-reveal="side">
-        <div>
-          <span style="display:inline-block;background:rgba(16,185,129,.18);color:#6EE7B7;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;margin-bottom:16px">زبونك يتابع دينه بنفسه</span>
-          <h2 style="margin:0 0 14px;font-size:clamp(24px,3.2vw,34px);font-weight:800">الشفافية التي تبني الثقة</h2>
-          <p style="margin:0 0 12px;font-size:16px;color:#CBD5E1">بعد أن يسجّل التاجر دين زبونه، يستطيع الزبون فتح تطبيقه ورؤية <strong style="color:#fff">ما عليه من ديون لدى كل المحلّات المرتبط بها — في مكان واحد ومحدّثاً لحظياً</strong>، مع تفاصيل كل عملية وسعر الصرف.</p>
-          <p style="margin:0;font-size:16px;color:#CBD5E1">لا خلاف على رقم، ولا نسيان لدفعة. هذه الميزة هي ما يميّز الدفتر عن أي دفتر ورقي أو تطبيق أحادي الاتجاه.</p>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:center;gap:10px">
-          <div style="text-align:center">
-            <div style="width:min(160px,30vw);aspect-ratio:9/19;border-radius:28px;background:#000;padding:7px">
-              <div style="position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#F8FAFC">
-                <img class="slot" src="images/spot-merchant.png" alt="التاجر يسجّل الدين" data-ph="التاجر يسجّل الدين" onerror="this.classList.add('missing')" style="border-radius:18px;">
-              </div>
-            </div>
-            <span style="display:block;margin-top:8px;font-size:12px;font-weight:700;color:#93C5FD">التاجر يسجّل</span>
-          </div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#10B981">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:flowRight 1.8s ease-in-out infinite"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
-            <span style="font-size:11px;font-weight:700;color:#6EE7B7">لحظياً</span>
-          </div>
-          <div style="text-align:center">
-            <div style="width:min(160px,30vw);aspect-ratio:9/19;border-radius:28px;background:#000;padding:7px">
-              <div style="position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#F8FAFC">
-                <img class="slot" src="images/spot-customer.png" alt="الزبون يرى دينه" data-ph="الزبون يرى دينه" onerror="this.classList.add('missing')" style="border-radius:18px;">
-              </div>
-            </div>
-            <span style="display:block;margin-top:8px;font-size:12px;font-weight:700;color:#6EE7B7">الزبون يرى</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="features" style="background:#F8FAFC;padding:72px 0">
-    <div style="max-width:1160px;margin:0 auto;padding:0 24px">
-      <div style="text-align:center;margin-bottom:36px">
-        <h2 style="margin:0 0 10px;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.5px">المزايا الرئيسية</h2>
-        <p style="margin:0;color:#64748B;font-size:17px">كل ما تحتاجه لتنظيم حساباتك — بلا تعقيد.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px" data-reveal-group="up">
-        <div style="grid-column:1/-1;background:linear-gradient(135deg,#EFF6FF,#fff);border:2px solid #2563EB;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr;gap:14px;box-shadow:0 10px 30px rgba(37,99,235,.1)">
-          <div style="display:flex;align-items:center;gap:14px">
-            <div style="width:52px;height:52px;flex:0 0 auto;border-radius:16px;background:linear-gradient(135deg,#1D4ED8,#3B82F6);color:#fff;display:flex;align-items:center;justify-content:center">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
-            </div>
-            <div>
-              <h3 style="margin:0;font-size:21px;font-weight:800;color:#0F172A">زبونك يرى دينه بنفسه ⭐</h3>
-              <span style="font-size:13px;font-weight:700;color:#2563EB">الميزة المحورية</span>
-            </div>
-          </div>
-          <p style="margin:0;color:#475569;font-size:16px;max-width:760px">يفتح الزبون التطبيق فيرى ما عليه من ديون لدى كل المحلّات في مكان واحد، محدّثاً لحظياً وبتفاصيل كل عملية. شفافية تبني الثقة وتُنهي الخلافات.</p>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#EFF6FF;color:#2563EB;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">تسجيل الديون والدفعات</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">أضف ديناً أو دفعة لأي زبون، والرصيد يُحسب فوراً وبدقّة.</p>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#ECFDF5;color:#059669;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">إدارة الزبائن</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">قائمة زبائنك، بحث وفرز سريع، وسلة محذوفات لاستعادة أي زبون.</p>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#EFF6FF;color:#2563EB;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c0-2-2.2-3-5-3s-5 1-5 3.5S9 10 12 10.5s5 1.2 5 3.5-2.2 3.5-5 3.5-5-1-5-3" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">الدولرة وتعدد العملات</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">سجّل بعملتك المحلية مع تحويل تلقائي للدولار حسب سعر الصرف — لكل الخطط.</p>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#EFF6FF;color:#2563EB;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M9 15h6M9 18h4" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">تقارير PDF احترافية</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">كشف حساب لكل زبون وتقرير شهري للمحل، جاهزة للطباعة والمشاركة.</p>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#ECFDF5;color:#059669;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 9l6 6M15 9l-6 6" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">تصدير Excel</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">صدّر قائمة زبائنك وأرصدتهم بضغطة واحدة.</p>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#EFF6FF;color:#2563EB;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10Z" /><path d="M12 12v5M9.5 14.5 12 12l2.5 2.5" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">نسخ احتياطي سحابي</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">يدوي للجميع، وتلقائي للخطط المدفوعة (أسبوعي/يومي) — بياناتك آمنة دائماً.</p>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#EFF6FF;color:#2563EB;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a2 2 0 0 0 3.4 0" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">إشعارات فورية</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">تنبيهات عند كل عملية — للتاجر والزبون معاً.</p>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#ECFDF5;color:#059669;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2a15 15 0 0 1 0 20A15 15 0 0 1 12 2" /><circle cx="12" cy="12" r="10" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">يعمل بدون إنترنت</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">تصفّح بياناتك حتى عند ضعف الشبكة، مع مزامنة تلقائية.</p>
-        </div>
-
-<!-- أُزيلت بطاقة «محفظة المصاريف الشخصية»: الشاشة مُخفاة في التطبيق
-     بقرارٍ من صاحب المنتج. وميزةٌ تُعلَن ولا تُوجد أسوأ من ميزةٍ
-     ناقصة — التاجر يبحث عنها، لا يجدها، فيشكّ في بقيّة القائمة. -->
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#1E293B;color:#93C5FD;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">الوضع المظلم</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">مريح للعين في الليل.</p>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#EFF6FF;color:#2563EB;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="M9 12l2 2 4-4" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">حماية الحساب</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">بريد احتياطي وطرق استرجاع لحماية بياناتك.</p>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.05)">
-          <div style="width:44px;height:44px;border-radius:14px;background:#F5F3FF;color:#7C3AED;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13" /><path d="M9 21v-6h6v6" /></svg>
-          </div>
-          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A">شعار متجرك على التقارير</h3>
-          <p style="margin:0;color:#64748B;font-size:15px">أضف شعارك ليظهر على كشوف الحساب — خطة Business.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how" style="padding:72px 0;background:#fff">
-    <div style="max-width:1160px;margin:0 auto;padding:0 24px">
-      <div style="text-align:center;margin-bottom:38px">
-        <h2 style="margin:0 0 10px;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.5px">كيف يعمل؟</h2>
-        <p style="margin:0;color:#64748B;font-size:17px">مسارين بسيطين — واحد للتاجر وواحد للزبون.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px" data-reveal-group="up">
-        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:24px;padding:28px">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;color:#2563EB">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.5-5h-15Z" /><path d="M4 9v11h16V9" /><path d="M9 20v-6h6v6" /></svg>
-            <h3 style="margin:0;font-size:20px;font-weight:800;color:#0F172A">للتاجر</h3>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:16px">
-            <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">1</span>
-              <span><strong style="display:block;color:#0F172A">حمّل التطبيق</strong><span style="color:#64748B;font-size:15px">وأنشئ حسابك بسهولة.</span></span>
-            </div>
-            <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">2</span>
-              <span><strong style="display:block;color:#0F172A">أضف زبائنك</strong><span style="color:#64748B;font-size:15px">بالاسم والرقم.</span></span>
-            </div>
-            <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">3</span>
-              <span><strong style="display:block;color:#0F172A">سجّل الديون والدفعات</strong><span style="color:#64748B;font-size:15px">وتابع الأرصدة لحظياً، وأرسل التقارير.</span></span>
-            </div>
-          </div>
-        </div>
-        <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:24px;padding:28px">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;color:#059669">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
-            <h3 style="margin:0;font-size:20px;font-weight:800;color:#0F172A">للزبون</h3>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:16px">
-            <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">1</span>
-              <span><strong style="display:block;color:#0F172A">حمّل التطبيق</strong><span style="color:#475569;font-size:15px">وأنشئ حسابك برقم هاتفك (توثيق سريع).</span></span>
-            </div>
-            <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">2</span>
-              <span><strong style="display:block;color:#0F172A">يظهر لك تلقائياً</strong><span style="color:#475569;font-size:15px">ما عليك من ديون لدى المحلات المرتبطة برقمك.</span></span>
-            </div>
-            <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">3</span>
-              <span><strong style="display:block;color:#0F172A">تابع دينك</strong><span style="color:#475569;font-size:15px">لحظياً بكل عملية وتفاصيلها، فلا نسيان ولا خلاف.</span></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding:0 0 72px;background:#fff">
-    <div style="max-width:1160px;margin:0 auto;padding:0 24px">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px" data-reveal-group="up">
-        <div style="border:1px solid #E2E8F0;border-radius:24px;padding:28px;background:linear-gradient(135deg,#EFF6FF,#fff)">
-          <h3 style="margin:0 0 8px;font-size:20px;font-weight:800;color:#1D4ED8">للتاجر</h3>
-          <p style="margin:0;color:#475569;font-size:16px">سجّل ديون زبائنك، وتابع من عليه دين ومن سدّد، مع تقارير احترافية ونسخ احتياطي آمن.</p>
-        </div>
-        <div style="border:1px solid #A7F3D0;border-radius:24px;padding:28px;background:linear-gradient(135deg,#ECFDF5,#fff)">
-          <h3 style="margin:0 0 8px;font-size:20px;font-weight:800;color:#059669">للزبون</h3>
-          <p style="margin:0;color:#475569;font-size:16px">افتح التطبيق فترى ما عليك من ديون لدى كل المحلات في مكان واحد، محدّثاً لحظياً — ويصلك إشعار فور تسجيل أي دين أو دفعة.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="screens" style="background:#0F172A;padding:72px 0;color:#fff">
-    <div style="max-width:1160px;margin:0 auto;padding:0 24px">
-      <div style="margin-bottom:32px">
-        <h2 style="margin:0 0 8px;font-size:clamp(26px,3.4vw,38px);font-weight:800">لقطات من التطبيق</h2>
-        <p style="margin:0;color:#94A3B8;font-size:17px">واجهة عربية نظيفة، فاتحة ومظلمة.</p>
-      </div>
-      <div style="display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin" data-reveal-group="up">
-        <div style="flex:0 0 auto;text-align:center">
-          <div style="width:196px;aspect-ratio:9/19;border-radius:30px;background:#000;padding:7px;border:1px solid #1E293B">
-            <div style="position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#F8FAFC"><img class="slot" src="images/shot-home.png" alt="الشاشة الرئيسية" data-ph="الشاشة الرئيسية" onerror="this.classList.add('missing')" style="border-radius:18px;"></div>
-          </div>
-          <span style="display:block;margin-top:10px;font-size:13px;color:#94A3B8">الشاشة الرئيسية</span>
-        </div>
-        <div style="flex:0 0 auto;text-align:center">
-          <div style="width:196px;aspect-ratio:9/19;border-radius:30px;background:#000;padding:7px;border:1px solid #1E293B">
-            <div style="position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#F8FAFC"><img class="slot" src="images/shot-customer.png" alt="تفاصيل زبون" data-ph="تفاصيل زبون" onerror="this.classList.add('missing')" style="border-radius:18px;"></div>
-          </div>
-          <span style="display:block;margin-top:10px;font-size:13px;color:#94A3B8">تفاصيل زبون</span>
-        </div>
-        <div style="flex:0 0 auto;text-align:center">
-          <div style="width:196px;aspect-ratio:9/19;border-radius:30px;background:#000;padding:7px;border:1px solid #1E293B">
-            <div style="position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#F8FAFC"><img class="slot" src="images/shot-debt.png" alt="تسجيل دين" data-ph="تسجيل دين" onerror="this.classList.add('missing')" style="border-radius:18px;"></div>
-          </div>
-          <span style="display:block;margin-top:10px;font-size:13px;color:#94A3B8">تسجيل دين</span>
-        </div>
-        <div style="flex:0 0 auto;text-align:center">
-          <div style="width:196px;aspect-ratio:9/19;border-radius:30px;background:#000;padding:7px;border:1px solid #1E293B">
-            <div style="position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#F8FAFC"><img class="slot" src="images/shot-reports.png" alt="التقارير" data-ph="التقارير" onerror="this.classList.add('missing')" style="border-radius:18px;"></div>
-          </div>
-          <span style="display:block;margin-top:10px;font-size:13px;color:#94A3B8">التقارير</span>
-        </div>
-        <div style="flex:0 0 auto;text-align:center">
-          <div style="width:196px;aspect-ratio:9/19;border-radius:30px;background:#000;padding:7px;border:1px solid #1E293B">
-            <div style="position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#1E293B"><img class="slot" src="images/shot-dark.png" alt="الوضع المظلم" data-ph="الوضع المظلم" onerror="this.classList.add('missing')" style="border-radius:18px;"></div>
-          </div>
-          <span style="display:block;margin-top:10px;font-size:13px;color:#94A3B8">الوضع المظلم</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing" style="background:#F8FAFC;padding:72px 0">
-    <div style="max-width:1160px;margin:0 auto;padding:0 24px">
-      <div style="text-align:center;margin-bottom:28px">
-        <h2 style="margin:0 0 10px;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.5px">الخطط والأسعار</h2>
-        <p style="margin:0 0 22px;color:#64748B;font-size:17px">ابدأ مجاناً، وارقِ حين تحتاج.</p>
-        <div style="display:inline-flex;background:#fff;border:1px solid #E2E8F0;border-radius:999px;padding:5px;gap:4px">
-          <button id="btnMonthly" onclick="setBilling(false)" style="border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px;background:#2563EB;color:#fff">شهري</button>
-          <button id="btnYearly" onclick="setBilling(true)" style="border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px;background:transparent;color:#475569">سنوي <span style="font-size:12px">— شهران مجاناً</span></button>
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start" data-reveal-group="up">
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:24px;padding:28px">
-          <h3 style="margin:0 0 4px;font-size:19px;font-weight:800;color:#0F172A">المجاني</h3>
-          <p style="margin:0 0 16px;color:#64748B;font-size:14px">للبداية ولتجربة كل الأساسيات.</p>
-          <div style="font-size:38px;font-weight:800;color:#0F172A;margin-bottom:20px">$0</div>
-          <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:#475569">
-            <span>✓ زبائن بلا حدّ</span>
-            <span>✓ سجل ديون ودفعات غير محدود</span>
-            <span>✓ يعمل بدون إنترنت</span>
-            <span>✓ نظام الدولرة وتعدد العملات</span>
-            <span>✓ حساب للزبون وإشعارات فورية</span>
-            <span>✓ نسخ احتياطي يدوي</span>
-          </div>
-          <a href="downloads/daftar-latest.apk" style="display:block;margin-top:22px;text-align:center;padding:13px;border-radius:14px;border:1.5px solid #2563EB;color:#2563EB;font-weight:700;text-decoration:none">ابدأ مجاناً</a>
-        </div>
-
-        <div style="background:#fff;border:2px solid #2563EB;border-radius:24px;padding:28px;box-shadow:0 16px 40px rgba(37,99,235,.16);position:relative">
-          <span style="position:absolute;top:-14px;inset-inline-start:28px;background:#2563EB;color:#fff;font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px">الأكثر شيوعاً</span>
-          <h3 style="margin:0 0 4px;font-size:19px;font-weight:800;color:#0F172A">Pro</h3>
-          <p style="margin:0 0 16px;color:#64748B;font-size:14px">للمحل الذي ينمو ويحتاج تقارير.</p>
-          <div style="margin-bottom:20px">
-            <span style="font-size:38px;font-weight:800;color:#1D4ED8"><span id="proPrice">$5</span></span>
-            <span style="color:#64748B;font-weight:600"><span class="perLabel">/شهر</span></span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:#475569">
-            <span>✓ كل مزايا المجاني</span>
-            <span>✓ كشف حساب PDF احترافي للزبون</span>
-            <span>✓ شعار متجرك على التقارير</span>
-            <span>✓ إحصاءات ومقارنات شهرية</span>
-            <span>✓ نسخ احتياطي تلقائي أسبوعي</span>
-            <span>✓ دعم بأولوية</span>
-          </div>
-          <a href="WHATSAPP_URL" style="display:block;margin-top:22px;text-align:center;padding:13px;border-radius:14px;background:linear-gradient(135deg,#1D4ED8,#3B82F6);color:#fff;font-weight:700;text-decoration:none">اشترك في Pro</a>
-        </div>
-
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:24px;padding:28px">
-          <h3 style="margin:0 0 4px;font-size:19px;font-weight:800;color:#7C3AED">Business</h3>
-          <p style="margin:0 0 16px;color:#64748B;font-size:14px">للمحلات والفروع الأكبر.</p>
-          <div style="margin-bottom:20px">
-            <span style="font-size:38px;font-weight:800;color:#0F172A"><span id="bizPrice">$10</span></span>
-            <span style="color:#64748B;font-weight:600"><span class="perLabel">/شهر</span></span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:#475569">
-            <span>✓ كل مزايا Pro</span>
-            <span>✓ تصدير Excel</span>
-            <span>✓ نسخ احتياطي تلقائي يومي</span>
-            <span>✓ تعدد المستخدمين/الفروع (قريباً)</span>
-            <span>✓ دعم مخصّص</span>
-          </div>
-          <a href="WHATSAPP_URL" style="display:block;margin-top:22px;text-align:center;padding:13px;border-radius:14px;border:1.5px solid #7C3AED;color:#7C3AED;font-weight:700;text-decoration:none">اشترك في Business</a>
-        </div>
-      </div>
-      <p style="text-align:center;margin:24px 0 0;color:#64748B;font-size:14px">الأسعار بالدولار الأمريكي • يمكنك الإلغاء في أي وقت • حساب الفرد مجاني 100٪</p>
-    </div>
-  </section>
-
-  <section id="security" style="padding:72px 0;background:#fff">
-    <div style="max-width:1160px;margin:0 auto;padding:0 24px">
-      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;align-items:center" data-reveal-group="up">
-        <div>
-          <div style="width:52px;height:52px;border-radius:16px;background:#ECFDF5;color:#059669;display:flex;align-items:center;justify-content:center;margin-bottom:16px">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V8a5 5 0 0 1 10 0v3" /></svg>
-          </div>
-          <h2 style="margin:0 0 12px;font-size:clamp(24px,3.2vw,32px);font-weight:800">الأمان والخصوصية</h2>
-          <p style="margin:0 0 16px;color:#475569;font-size:16px">بياناتك محفوظة بأمان، محمية بطبقات حماية على مستوى قاعدة البيانات، ولا نشاركها. تستطيع حذف حسابك وكل بياناتك نهائياً في أي وقت.</p>
-          <a href="#privacy" onclick="showPage('privacy');return false" style="font-weight:700">اقرأ سياسة الخصوصية ←</a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;font-size:15px;color:#334155"><strong style="color:#0F172A">لا مشاركة للبيانات</strong> — بياناتك لك وحدك.</div>
-          <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;font-size:15px;color:#334155"><strong style="color:#0F172A">نسخ احتياطي مشفّر</strong> — استعِد بياناتك بسهولة.</div>
-          <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;font-size:15px;color:#334155"><strong style="color:#0F172A">حذف نهائي</strong> — احذف حسابك في أي وقت.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" style="background:#F8FAFC;padding:72px 0">
-    <div style="max-width:820px;margin:0 auto;padding:0 24px">
-      <h2 style="margin:0 0 28px;font-size:clamp(26px,3.4vw,38px);font-weight:800;text-align:center;letter-spacing:-.5px">الأسئلة الشائعة</h2>
-      <div style="display:flex;flex-direction:column;gap:12px" data-reveal-group="up">
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden">
-          <button onclick="toggleFaq(0)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#0F172A;text-align:right">هل التطبيق مجاني؟<span style="color:#2563EB;font-size:20px">+</span></button>
-          <div class="faq-a" id="faq0" hidden><p style="margin:0;padding:0 20px 18px;color:#475569;font-size:15px;animation:revealUp .35s ease both">نعم، تبدأ مجاناً بكل الأساسيات. وهناك خطط مدفوعة (Pro و Business) للمزايا المتقدمة كالتقارير والنسخ التلقائي.</p></div>
-        </div>
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden">
-          <button onclick="toggleFaq(1)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#0F172A;text-align:right">كيف أحمّل التطبيق؟<span style="color:#2563EB;font-size:20px">+</span></button>
-          <div class="faq-a" id="faq1" hidden><p style="margin:0;padding:0 20px 18px;color:#475569;font-size:15px;animation:revealUp .35s ease both">اضغط زر «تحميل التطبيق». قد يطلب هاتفك السماح بالتثبيت من مصادر غير معروفة — فعّل الخيار ثم اضغط تثبيت.</p></div>
-        </div>
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden">
-          <button onclick="toggleFaq(2)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#0F172A;text-align:right">هل يعمل بدون إنترنت؟<span style="color:#2563EB;font-size:20px">+</span></button>
-          <div class="faq-a" id="faq2" hidden><p style="margin:0;padding:0 20px 18px;color:#475569;font-size:15px;animation:revealUp .35s ease both">نعم، تستطيع تصفّح بياناتك بدون إنترنت، والمزامنة تحدث تلقائياً عند عودة الاتصال.</p></div>
-        </div>
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden">
-          <button onclick="toggleFaq(3)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#0F172A;text-align:right">هل بياناتي آمنة؟<span style="color:#2563EB;font-size:20px">+</span></button>
-          <div class="faq-a" id="faq3" hidden><p style="margin:0;padding:0 20px 18px;color:#475569;font-size:15px;animation:revealUp .35s ease both">نعم، بياناتك محمية ولا نشاركها مع أي طرف، ومنسوخة احتياطياً لتستعيدها عند الحاجة.</p></div>
-        </div>
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden">
-          <button onclick="toggleFaq(4)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#0F172A;text-align:right">كيف أرقّي حسابي؟<span style="color:#2563EB;font-size:20px">+</span></button>
-          <div class="faq-a" id="faq4" hidden><p style="margin:0;padding:0 20px 18px;color:#475569;font-size:15px;animation:revealUp .35s ease both">من داخل التطبيق — زر الترقية يتواصل معنا مباشرةً لتفعيل خطتك.</p></div>
-        </div>
-        <div style="background:#fff;border:2px solid #A7F3D0;border-radius:18px;overflow:hidden">
-          <button onclick="toggleFaq(5)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#0F172A;text-align:right">أنا زبون، كيف أرى ديوني؟<span style="color:#059669;font-size:20px">+</span></button>
-          <div class="faq-a" id="faq5" hidden><p style="margin:0;padding:0 20px 18px;color:#475569;font-size:15px;animation:revealUp .35s ease both">حمّل التطبيق وأنشئ حسابك برقم هاتفك، فتظهر لك تلقائياً ديونك لدى المحلات المرتبطة برقمك — بتفاصيل كل عملية.</p></div>
-        </div>
-        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden">
-          <button onclick="toggleFaq(6)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#0F172A;text-align:right">كيف أتواصل للدعم؟<span style="color:#2563EB;font-size:20px">+</span></button>
-          <div class="faq-a" id="faq6" hidden><p style="margin:0;padding:0 20px 18px;color:#475569;font-size:15px;animation:revealUp .35s ease both">عبر واتساب أو قناة تيليغرام — الروابط في قسم التواصل بالأسفل.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="download" style="background:linear-gradient(150deg,#1D4ED8,#3B82F6);color:#fff;padding:76px 0">
-    <div style="max-width:820px;margin:0 auto;padding:0 24px;text-align:center">
-      <h2 style="margin:0 0 14px;font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.7px">جاهز تنظّم حساباتك؟</h2>
-      <p style="margin:0 0 28px;font-size:18px;color:rgba(255,255,255,.9)">حمّل تطبيق الدفتر وابدأ اليوم — مجاناً.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-        <a href="downloads/daftar-latest.apk" style="display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1D4ED8;padding:17px 32px;border-radius:18px;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 12px 28px rgba(15,23,42,.24)">⬇️ تحميل التطبيق (APK)</a>
-        <a href="TELEGRAM_URL" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:17px 30px;border-radius:18px;font-weight:700;font-size:17px;text-decoration:none">انضم لقناة تيليغرام</a>
-      </div>
-      <p style="margin:26px auto 0;max-width:560px;font-size:14px;color:rgba(255,255,255,.85)">بعد التحميل، إن طلب هاتفك السماح بالتثبيت من مصادر غير معروفة، فعّلها ثم اضغط تثبيت. يعمل على أندرويد.</p>
-    </div>
-  </section>
-
-  <section id="contact" style="padding:72px 0;background:#fff">
-    <div style="max-width:1000px;margin:0 auto;padding:0 24px">
-      <div style="text-align:center;margin-bottom:32px">
-        <h2 style="margin:0 0 10px;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.5px">التواصل والدعم</h2>
-        <p style="margin:0;color:#64748B;font-size:17px">نحن هنا لأي سؤال — نجيب بسرعة.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start" data-reveal-group="up">
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <a href="WHATSAPP_URL" style="display:flex;align-items:center;gap:14px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:18px;padding:18px;text-decoration:none;color:#065F46">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.4L3 21l2.2-5.7A8.4 8.4 0 1 1 21 11.5Z" /></svg>
-            <span><strong style="display:block">واتساب</strong><span style="font-size:14px;color:#059669">الدعم والترقية</span></span>
-          </a>
-          <a href="TELEGRAM_URL" style="display:flex;align-items:center;gap:14px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:18px;padding:18px;text-decoration:none;color:#1E3A8A">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l5 2 2 6 3-4 5 3Z" /></svg>
-            <span><strong style="display:block">قناة تيليغرام</strong><span style="font-size:14px;color:#2563EB">آخر التحديثات والإصدارات</span></span>
-          </a>
-          <a href="mailto:ahmed.shuaib.tr@gmail.com" style="display:flex;align-items:center;gap:14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:18px;padding:18px;text-decoration:none;color:#0F172A">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 7 10 6 10-6" /></svg>
-            <span><strong style="display:block">البريد الإلكتروني</strong><span style="font-size:14px;color:#64748B">ahmed.shuaib.tr@gmail.com</span></span>
-          </a>
-        </div>
-        <form onsubmit="return submitForm(event)" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px">
-          <label style="font-size:14px;font-weight:700;color:#334155">الاسم
-            <input type="text" style="margin-top:6px;width:100%;padding:13px 14px;border-radius:14px;border:1px solid #CBD5E1;font-family:inherit;font-size:15px;background:#fff;color:#0F172A" placeholder="اسمك الكريم" />
-          </label>
-          <label style="font-size:14px;font-weight:700;color:#334155">رسالتك
-            <textarea rows="4" style="margin-top:6px;width:100%;padding:13px 14px;border-radius:14px;border:1px solid #CBD5E1;font-family:inherit;font-size:15px;background:#fff;color:#0F172A;resize:vertical" placeholder="كيف نساعدك؟"></textarea>
-          </label>
-          <button type="submit" style="padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#1D4ED8,#3B82F6);color:#fff;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer">إرسال الرسالة</button>
-          <div id="formSent" hidden><span style="font-size:14px;font-weight:700;color:#059669">تم الإرسال — سنعود إليك قريباً.</span></div>
-        </form>
-      </div>
-    </div>
-  </section>
-</main>
-</div>
-
-<div id="page-privacy" class="page" hidden>
-<main style="max-width:820px;margin:0 auto;padding:56px 24px 72px">
-  <a href="#top" onclick="showPage('home');return false" style="font-weight:700;font-size:15px">→ العودة للصفحة الرئيسية</a>
-  <h1 style="margin:18px 0 8px;font-size:clamp(28px,4vw,40px);font-weight:800">سياسة الخصوصية</h1>
-  <p style="margin:0 0 32px;color:#64748B">آخر تحديث: تموز 2026 — نصوص مبدئية قابلة للتعديل.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">البيانات التي نجمعها</h2>
-  <p style="margin:0;color:#475569">نجمع الحد الأدنى اللازم لعمل التطبيق: رقم هاتفك أو بريدك لإنشاء الحساب وتوثيقه، واسم متجرك إن كنت تاجراً، والبيانات التي تُدخلها أنت (أسماء الزبائن، الديون، الدفعات، المصاريف).</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">كيف نستخدم البيانات</h2>
-  <p style="margin:0;color:#475569">نستخدمها فقط لتشغيل التطبيق: حساب الأرصدة، إظهار حسابك لك ولزبونك المرتبط بك، إرسال الإشعارات، وإنشاء التقارير والنسخ الاحتياطي.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">لا نشارك بياناتك</h2>
-  <p style="margin:0;color:#475569">لا نبيع بياناتك ولا نشاركها مع أطراف إعلانية. لا تُكشف بيانات الدين إلا للتاجر صاحب السجل والزبون المعني به.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">التحليلات</h2>
-  <p style="margin:0;color:#475569">نستخدم إحصاءات الاستخدام وتقارير الأعطال (من Firebase) لإصلاح الأخطاء وتحسين التطبيق، وتُربط برقم حسابك لنعرف أيّ حساب تأثّر بالعطل. ولا نستخدمها للإعلانات. التفاصيل في <a href="privacy.html" style="color:#2563EB">سياسة الخصوصية</a>.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">حذف الحساب</h2>
-  <p style="margin:0;color:#475569">تستطيع حذف حسابك وكل بياناتك نهائياً من داخل التطبيق أو بالتواصل معنا، وسيُنفَّذ الحذف خلال مدة قصيرة.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">أمن البيانات</h2>
-  <p style="margin:0;color:#475569">بياناتك محمية بطبقات حماية على مستوى قاعدة البيانات، والنقل مشفّر. ننصحك بالحفاظ على بيانات دخولك وتعيين بريد احتياطي.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">التواصل</h2>
-  <p style="margin:0;color:#475569">لأي سؤال حول الخصوصية، تواصل معنا عبر واتساب أو تيليغرام أو البريد الإلكتروني.</p>
-</main>
-</div>
-
-<div id="page-terms" class="page" hidden>
-<main style="max-width:820px;margin:0 auto;padding:56px 24px 72px">
-  <a href="#top" onclick="showPage('home');return false" style="font-weight:700;font-size:15px">→ العودة للصفحة الرئيسية</a>
-  <h1 style="margin:18px 0 8px;font-size:clamp(28px,4vw,40px);font-weight:800">شروط الاستخدام</h1>
-  <p style="margin:0 0 32px;color:#64748B">آخر تحديث: تموز 2026 — نصوص مبدئية قابلة للتعديل.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">قبول الشروط</h2>
-  <p style="margin:0;color:#475569">باستخدامك تطبيق الدفتر فأنت توافق على هذه الشروط. إن لم توافق، فضلاً لا تستخدم التطبيق.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">طبيعة الخدمة</h2>
-  <p style="margin:0;color:#475569">الدفتر أداة لتسجيل ومتابعة الديون والمصاريف. لا يقدّم خدمات مالية أو مصرفية، ولا يشارك في أي تحويل أموال بين الأطراف.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">مسؤولية المستخدم</h2>
-  <p style="margin:0;color:#475569">أنت مسؤول عن صحة البيانات التي تُدخلها وعن استخدامها بما يوافق القانون. الأرقام الظاهرة في التطبيق تعكس ما أدخله التاجر، والاتفاق النهائي بين التاجر والزبون مسؤوليتهما.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">الحساب</h2>
-  <p style="margin:0;color:#475569">حسابك شخصي، وأنت مسؤول عن الحفاظ عليه. يحق لنا تعليق أي حساب يُستخدم في إساءة أو انتهاك.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">الخطط والدفع</h2>
-  <p style="margin:0;color:#475569">الخطة المجانية متاحة بحدودها المذكورة. تُفعّل الخطط المدفوعة بالتواصل معنا، ويمكنك الإلغاء في أي وقت — ويستمر اشتراكك حتى نهاية المدة المدفوعة.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">التحديثات</h2>
-  <p style="margin:0;color:#475569">قد نطوّر المزايا أو نغيّرها لتحسين التطبيق، وسننشر التحديثات عبر قناة تيليغرام.</p>
-  <h2 style="font-size:21px;font-weight:800;margin:28px 0 8px">حدود المسؤولية</h2>
-  <p style="margin:0;color:#475569">نبذل جهدنا لاستمرار الخدمة وسلامة البيانات، لكننا لا نتحمّل الأضرار غير المباشرة الناتجة عن سوء الاستخدام أو فقدان بيانات دخولك.</p>
-</main>
-</div>
-
-<footer style="background:#0F172A;color:#94A3B8;padding:52px 0 28px">
-  <div style="max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px">
-    <div>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-        <img class="slot" src="images/logo-footer.png" alt="الشعار" data-ph="الشعار" onerror="this.classList.add('missing')" style="border-radius:12px;width:38px;height:38px;flex:0 0 auto">
-        <span style="font-size:18px;font-weight:800;color:#fff">تطبيق الدفتر</span>
-      </div>
-      <p style="margin:0;font-size:15px;max-width:320px">دفتر محاسبة عربي بسيط — التاجر يسجّل، والزبون يرى. بدلاً من الورق.</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <span style="color:#fff;font-weight:700;margin-bottom:2px">الموقع</span>
-      <a href="#features" onclick="showPage('home');return false" style="color:#94A3B8;text-decoration:none">المزايا</a>
-      <a href="#pricing" onclick="showPage('home');return false" style="color:#94A3B8;text-decoration:none">الأسعار</a>
-      <a href="#download" onclick="showPage('home');return false" style="color:#94A3B8;text-decoration:none">تحميل التطبيق</a>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <span style="color:#fff;font-weight:700;margin-bottom:2px">قانوني</span>
-      <a href="#privacy" onclick="showPage('privacy');return false" style="color:#94A3B8;text-decoration:none">سياسة الخصوصية</a>
-      <a href="#terms" onclick="showPage('terms');return false" style="color:#94A3B8;text-decoration:none">شروط الاستخدام</a>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <span style="color:#fff;font-weight:700;margin-bottom:2px">تواصل</span>
-      <a href="TELEGRAM_URL" style="color:#94A3B8;text-decoration:none">قناة تيليغرام</a>
-      <a href="WHATSAPP_URL" style="color:#94A3B8;text-decoration:none">واتساب</a>
-      <a href="mailto:ahmed.shuaib.tr@gmail.com" style="color:#94A3B8;text-decoration:none">البريد الإلكتروني</a>
+    <div class="rail">
+      <div><span><svg class="i"><use href="#i-pen"/></svg></span><p><b>دفتر الديون</b><small>والزبون يرى حسابه</small></p></div>
+      <div><span><svg class="i"><use href="#i-scan"/></svg></span><p><b>بيع بالباركود</b><small>وفواتير بكاميرا الهاتف</small></p></div>
+      <div><span><svg class="i"><use href="#i-box"/></svg></span><p><b>المخزون</b><small>والبضاعة والموزّعون</small></p></div>
+      <div><span><svg class="i"><use href="#i-chart"/></svg></span><p><b>الصندوق والأرباح</b><small>وإغلاق كلّ يوم</small></p></div>
     </div>
   </div>
-  <div style="max-width:1160px;margin:32px auto 0;padding:20px 24px 0;border-top:1px solid #1E293B;font-size:14px">© تطبيق الدفتر — جميع الحقوق محفوظة</div>
-</footer>
+
+  <div class="arc" aria-hidden="true">
+    <div class="stage" id="stage">
+      <div class="slot n2"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-stock.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
+      <div class="slot n1"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-sale.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
+      <div class="slot p0"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-today.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
+      <div class="slot p1"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-home.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
+      <div class="slot p2"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-accounts.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
+      <div class="chip c1"><span class="dot" style="background:linear-gradient(145deg,#3B82F6,#1D4ED8)"><svg style="fill:#fff"><use href="#book"/></svg></span><span><small>مبيعات اليوم</small><strong class="num">2,530 ل.س</strong></span></div>
+      <div class="chip c2"><span class="dot" style="background:linear-gradient(145deg,#60A5FA,#2563EB)"><svg class="i"><use href="#i-check"/></svg></span><span><small>إشعار إلى الزبون</small><strong>سُجّلت دفعة: <span class="num">$10</span></strong></span></div>
+      <div class="chip c3"><span class="dot" style="background:linear-gradient(145deg,#1E3A8A,#0B1220)"><svg class="i"><use href="#i-scan"/></svg></span><span><small>بيع بالباركود</small><strong>فاتورة رقم <span class="num">1938</span></strong></span></div>
+    </div>
+  </div>
 </div>
 
-<script>
-  // ══════════════════════════════════════════════════════════════
-  //  ⚙️  إعدادات الموقع — عدّل هذه القيم فقط
-  // ══════════════════════════════════════════════════════════════
-  var CONFIG = {
-    // ⚠️ الـ APK في GitHub Releases لا في المستودع — أربعون ميغابايت لا
-    //    تُدفن في تاريخ Git. و`latest` تُشير دائماً إلى آخر إصدار، فلا
-    //    يُعدَّل هذا السطر مع كلّ نسخة.
-    apk:      "https://github.com/aldaftar-app/aldaftar-app.github.io/releases/latest/download/daftar-latest.apk",
-    telegram: "https://t.me/aldaftarapp",           // ← ضع رابط قناتك
-    whatsapp: "https://wa.me/963994398849",       // ← رقم الدعم (بصيغة دولية بلا +)
-    email:    "ahmed.shuaib.tr@gmail.com"              // ← بريد الدعم
-  };
+<div class="marq" aria-hidden="true">
+  <div class="tr">
+    <span>بقالة</span><span>سوبرماركت</span><span>صيدليّة</span><span>خضار وفواكه</span><span>ملحمة</span><span>مكتبة</span><span>ألبسة</span><span>هواتف وإكسسوارات</span><span>قطع سيّارات</span><span>موادّ بناء</span><span>محمصة</span><span>أدوات منزليّة</span>
+    <span>بقالة</span><span>سوبرماركت</span><span>صيدليّة</span><span>خضار وفواكه</span><span>ملحمة</span><span>مكتبة</span><span>ألبسة</span><span>هواتف وإكسسوارات</span><span>قطع سيّارات</span><span>موادّ بناء</span><span>محمصة</span><span>أدوات منزليّة</span>
+  </div>
+</div>
 
-  // تطبيق الإعدادات على كل الروابط
-  document.addEventListener('DOMContentLoaded', function () {
-    // ─── حارس القوالب ───────────────────────────────────────────
-    // زرٌّ يقود إلى t.me/CHANGE_ME أسوأ من غياب الزرّ: التاجر يضغطه
-    // فيرى صفحة خطأ، فيظنّ المشروع مهجوراً — والحكم يقع في ثانيتين
-    // ولا يُراجَع. فما لم يُضبط، يُخفى.
-    var tgReady = CONFIG.telegram && CONFIG.telegram.indexOf('CHANGE_ME') === -1;
-    document.querySelectorAll('a[href="TELEGRAM_URL"]').forEach(function(a){
-      if (!tgReady) { a.style.display = 'none'; return; }
-      a.href = CONFIG.telegram; a.target="_blank"; a.rel="noopener";
+<!-- ══════════ ما هو الدفتر ══════════ -->
+<section id="about">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">ما هو تطبيق الدفتر؟</span>
+      <h2>دفتر ديون عربيّ، يراه المتجر وزبونه معاً</h2>
+      <p class="sub">في الدفتر الورقيّ الرقم عندك وحدك، وعند الخلاف كلمتك مقابل كلمته. هنا يرى الزبون ما كتبتَه لحظة كتابته.</p>
+    </div>
+    <div class="both rv">
+      <div class="grid">
+        <div>
+          <h3>الشفافيّة التي تبني الثقة</h3>
+          <p>تسجّل الدين أو الدفعة، فيصل زبونَك إشعار، ويجد حسابه كما هو عندك: كلّ عملية بتاريخها ومبلغها، ورصيده حتى اليوم.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg><span>رابط الحساب ترسله بالواتساب، فيفتحه زبونك في المتصفّح بلا تطبيق ولا تسجيل.</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>ومن حمّل التطبيق وصله إشعار عند كلّ دين ودفعة، ورأى ما عليه عند كلّ متاجره.</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>ملاحظاتك الخاصّة لا تظهر للزبون، والربط بدفترك لا يتمّ إلّا برمزٍ من تطبيقك.</span></li>
+          </ul>
+        </div>
+        <div class="duo" aria-hidden="true">
+          <div class="device dark m"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img loading="lazy" src="images/v2/app-customer.png" width="730" height="1480" alt=""><div class="gb"></div></div></div>
+          <div class="sync"><span>لحظيّاً</span><span class="wire"></span></div>
+          <div class="device c"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div>
+            <div class="acct">
+              <div class="url">al-daftar.com/h</div>
+              <div class="shop"><span class="mark"><svg><use href="#book"/></svg></span>متجري</div>
+              <div class="bal"><small>عليك حتى اليوم</small><strong class="num">$3.80</strong></div>
+              <div class="row"><span class="num">16/12</span><b>دفعة</b><span class="p num">−10.00</span></div>
+              <div class="row"><span class="num">16/12</span><b>دين</b><span class="d num">+3.64</span></div>
+              <div class="row"><span class="num">15/12</span><b>فاتورة</b><span class="d num">+2.07</span></div>
+              <div class="row"><span class="num">14/12</span><b>دين</b><span class="d num">+8.09</span></div>
+              <div class="open">عندي التطبيق</div>
+            </div>
+            <div class="gb" style="--bot:#F8FAFC"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ جولة في التطبيق ══════════ -->
+<section class="story" id="tour" data-step="1">
+  <div class="wrap">
+    <div class="intro rv">
+      <span class="eyebrow d">جولة في التطبيق</span>
+      <h2>يوم في متجرك، من أوّله إلى آخره</h2>
+      <p class="sub">انزل في الصفحة، والهاتف يريك كلّ خطوة.</p>
+    </div>
+    <div class="grid">
+      <div class="pin" aria-hidden="true">
+        <span class="glow"></span>
+        <div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div>
+          <div class="shots">
+            <img class="on" loading="lazy" src="images/v2/app-customer.png" alt="">
+            <img loading="lazy" src="images/v2/app-home.png" alt="">
+            <img loading="lazy" src="images/v2/app-sale.png" alt="">
+            <img loading="lazy" src="images/v2/app-stock.png" alt="">
+            <img loading="lazy" src="images/v2/app-accounts.png" alt="">
+          </div>
+          <div class="gb"></div></div></div>
+        <span class="floor"></span>
+        <div class="acc on" data-for="1"><span class="dot"><svg class="i"><use href="#i-pen"/></svg></span><span><small>دين جديد على أبو علي</small><strong class="num">+ 3.64 $</strong></span></div>
+        <div class="acc" data-for="2"><span class="dot"><svg class="i"><use href="#i-clock"/></svg></span><span><small>لم يدفعوا منذ شهر</small><strong>3 زبائن</strong></span></div>
+        <div class="acc" data-for="3"><span class="dot"><svg class="i"><use href="#i-scan"/></svg></span><span><small>قُرئ الباركود</small><strong>خبز عربيّ · <span class="num">45</span> ل.س</strong></span></div>
+        <div class="acc" data-for="4"><span class="dot"><svg class="i"><use href="#i-box"/></svg></span><span><small>قارب النفاد</small><strong>بسكويت · باقي <span class="num">20</span></strong></span></div>
+        <div class="acc" data-for="5"><span class="dot"><svg class="i"><use href="#i-chart"/></svg></span><span><small>ربح اليوم</small><strong class="num">1.70 $</strong></span></div>
+        <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="panels">
+        <div class="panel on" data-step="1">
+          <span class="n num">01 / 05</span>
+          <h3>تسجّل الدين في ثوانٍ</h3>
+          <p>افتح الزبون واضغط «دين» أو «دفعة» واكتب المبلغ. الرصيد يُحسب وحده، بعملتك أو بالدولار بسعر اليوم.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg><span>كلّ عمليّاته بتاريخها ومبلغها في صفحة واحدة</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>«مشاركة الحساب» ترسل له رابطه بالواتساب</span></li>
+          </ul>
+        </div>
+        <div class="panel" data-step="2">
+          <span class="n num">02 / 05</span>
+          <h3>تعرف مَن عليه ومَن تأخّر</h3>
+          <p>كلّ زبائنك في شاشة: إجماليّ الديون في الأعلى، ورصيد كلّ زبون أمام اسمه.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg><span>تنبيه بمن لم يدفع منذ شهر أو أكثر</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>بحث بالاسم، وإضافة زبون بضغطة</span></li>
+          </ul>
+        </div>
+        <div class="panel" data-step="3">
+          <span class="n num">03 / 05</span>
+          <h3>تبيع بالباركود</h3>
+          <p>كاميرا الهاتف تقرأ الباركود فتُضاف القطعة إلى الفاتورة بسعرها، والمجموع يُحسب وحده.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg><span>نقداً، أو تحويلاً، أو دَيناً يُكتب في دفتر الزبون</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>الأصناف الأكثر بيعاً بضغطة، بلا مسح</span></li>
+          </ul>
+          <span class="plan-tag">خطة Business</span>
+        </div>
+        <div class="panel" data-step="4">
+          <span class="n num">04 / 05</span>
+          <h3>المخزون يعرف ما بقي</h3>
+          <p>كلّ بيعة تُنقص المخزون، وكلّ طلبيّة تزيده. تعرف ما قارب النفاد قبل أن ينفد.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg><span>سعر البيع والشراء وربح القطعة أمام كلّ صنف</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>نشرة أسعار اليوم تُرسَل لزبائنك</span></li>
+          </ul>
+          <span class="plan-tag">خطة Business</span>
+        </div>
+        <div class="panel" data-step="5">
+          <span class="n num">05 / 05</span>
+          <h3>وآخر النهار: الصندوق والربح</h3>
+          <p>كم يجب أن يكون في الصندوق، وما عليك للموزّعين، وهل ربحتَ اليوم. ثمّ تغلق الصندوق بضغطة.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg><span>مصاريف وسحب شخصيّ وإيداع، كلٌّ في مكانه</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>«كم يساوي متجري؟»: بضاعة ونقد وديون</span></li>
+          </ul>
+          <span class="plan-tag">خطة Business</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ المزايا ══════════ -->
+<section id="features" class="soft">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">المزايا</span>
+      <h2>كلّ ما كان في دفترك، وأسرع</h2>
+      <p class="sub">واجهة عربيّة واضحة لا تحتاج إلى شرح: زبائنك، وما على كلّ واحد، ومَن تأخّر.</p>
+    </div>
+    <div class="bento">
+      <div class="bx big rv">
+        <span class="t glass"><svg class="i"><use href="#i-link"/></svg></span>
+        <h3>زبونك يرى حسابه، بلا تطبيق وبلا تسجيل</h3>
+        <p>أرسل له رابط حسابه بالواتساب أو أرِه رمزاً يمسحه، فيفتح صفحةً فيها رصيده وعمليّاته. للقراءة فقط، وملاحظاتك الخاصّة لا تظهر فيها.</p>
+        <div class="viz msg" aria-hidden="true">
+          <div class="bubble">مرحباً أبو علي، هذا حسابك عندنا حتى اليوم:<br><u>al-daftar.com/h/#k7Qm…</u></div>
+          <div class="mini"><small>عليك حتى اليوم</small><strong class="num">$3.80</strong><div><span>آخر دفعة · <span class="num">16/12</span></span><span class="num">−10.00</span></div></div>
+        </div>
+      </div>
+      <div class="bx w5 rv" style="--d:.06s">
+        <span class="t blue"><svg class="i"><use href="#i-pen"/></svg></span>
+        <h3>دين ودفعة في ثوانٍ</h3>
+        <p>زرّان فقط. ما عليه وما دفعه ورصيده في صفحة واحدة.</p>
+        <div class="viz two" aria-hidden="true"><span class="d">+ دين</span><span class="p">− دفعة</span></div>
+      </div>
+      <div class="bx w5 rv" style="--d:.12s">
+        <span class="t amber"><svg class="i"><use href="#i-bell"/></svg></span>
+        <h3>إشعارات فوريّة</h3>
+        <p>يعرف زبونك ما سُجّل عليه وما وصل منه، وتعرف أنت حين يطلب الربط بمتجرك.</p>
+        <div class="viz notes" aria-hidden="true">
+          <div><span class="mark"><svg><use href="#book"/></svg></span><span>سُجّل عليك دين: <span class="num">$3.64</span><small>متجري · الآن</small></span></div>
+          <div><span class="mark"><svg><use href="#book"/></svg></span><span>سُجّلت دفعة: <span class="num">$10</span><small>متجري · أمس</small></span></div>
+        </div>
+      </div>
+      <div class="bx rv">
+        <span class="t rose"><svg class="i"><use href="#i-clock"/></svg></span>
+        <h3>مَن لم يدفع منذ مدّة</h3>
+        <p>قائمة جاهزة لتذكّره في وقتها.</p>
+        <div class="viz late" aria-hidden="true"><div><span>شعيب</span><small>منذ 34 يوماً</small></div><div><span>أمّ أحمد</span><small>منذ 41 يوماً</small></div></div>
+      </div>
+      <div class="bx rv" style="--d:.06s">
+        <span class="t violet"><svg class="i"><use href="#i-doc"/></svg></span>
+        <h3>كشف حساب PDF</h3>
+        <p>ملفّ مرتّب بكلّ العمليات، عليه اسم متجرك وشعاره، يُرسَل للزبون بضغطة.</p>
+      </div>
+      <div class="bx rv" style="--d:.12s">
+        <span class="t cyan"><svg class="i"><use href="#i-coins"/></svg></span>
+        <h3>بعملتك، ومع الدولار</h3>
+        <p>ولمن يسعّر بالدولار: يُحفظ سعر كلّ عملية يوم تسجيلها.</p>
+        <div class="viz curs" aria-hidden="true"><span class="on">ل.س</span><span>₺</span><span>$</span><span>د.أ</span><span>ر.س</span><span>د.ع</span><span>ج.م</span></div>
+      </div>
+      <div class="bx rv">
+        <span class="t green"><svg class="i"><use href="#i-wifi"/></svg></span>
+        <h3>يعمل بلا إنترنت</h3>
+        <p>تفتح الدفتر وتسجّل، وما سجّلته يُرسَل وحده حين يعود الاتّصال.</p>
+      </div>
+      <div class="bx rv" style="--d:.06s">
+        <span class="t slate"><svg class="i"><use href="#i-lock"/></svg></span>
+        <h3>قفل بالبصمة</h3>
+        <p>لا يفتح دفترك مَن يمسك هاتفك.</p>
+      </div>
+      <div class="bx rv" style="--d:.12s">
+        <span class="t blue"><svg class="i"><use href="#i-cloud"/></svg></span>
+        <h3>لا يضيع الدفتر</h3>
+        <p>نسخ احتياطيّ على الخادم. إن ضاع الهاتف أو تبدّل رجع كلّ شيء بتسجيل الدخول.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ المحاسبة ══════════ -->
+<section id="accounting">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow v">المحاسبة · خطة Business</span>
+      <h2>ومتى كبر المتجر: البيع والمخزون والصندوق في التطبيق نفسه</h2>
+      <p class="sub">لا برنامج ثانٍ ولا جهاز خاصّ. كاميرا هاتفك تقرأ الباركود، والبيع بالدَّين يُكتب في دفتر الزبون وحده.</p>
+    </div>
+    <div class="cards">
+      <div class="card rv"><span class="t violet"><svg class="i"><use href="#i-scan"/></svg></span><h3>بيع بالباركود</h3><p>امسح القطعة فتُضاف إلى الفاتورة بسعرها. نقداً، أو تحويلاً، أو دَيناً على زبون.</p></div>
+      <div class="card rv" style="--d:.06s"><span class="t blue"><svg class="i"><use href="#i-box"/></svg></span><h3>مخزون يعرف ما بقي</h3><p>كم بقي من كلّ صنف، وما قارب النفاد، وربح القطعة الواحدة.</p></div>
+      <div class="card rv" style="--d:.12s"><span class="t amber"><svg class="i"><use href="#i-truck"/></svg></span><h3>بضاعة وموزّعون</h3><p>أدخل الطلبيّة فيزيد المخزون، وتعرف ما عليك لكلّ موزّع وما دفعت.</p></div>
+      <div class="card rv"><span class="t green"><svg class="i"><use href="#i-safe"/></svg></span><h3>الصندوق وإغلاق اليوم</h3><p>كم يجب أن يكون في الصندوق الآن، والمصاريف والسحب الشخصيّ، وإغلاقٌ آخر النهار.</p></div>
+      <div class="card rv" style="--d:.06s"><span class="t rose"><svg class="i"><use href="#i-chart"/></svg></span><h3>هل ربحتَ اليوم؟</h3><p>مبيعات اليوم والأسبوع والشهر، والربح بعد ثمن البضاعة، وكم يساوي متجرك.</p></div>
+      <div class="card rv" style="--d:.12s"><span class="t cyan"><svg class="i"><use href="#i-team"/></svg></span><h3>موظّفون بصلاحيّات</h3><p>كلّ موظّف بهاتفه وحسابه: يبيع ولا يرى الأرباح مثلاً. وسجلٌّ بما فعله كلّ واحد.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ الحاسوب ══════════ -->
+<section id="pc" class="pcsec">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow d">على الحاسوب · خطة Business</span>
+      <h2>نقطة بيع على حاسوب المتجر، بلا تنصيب</h2>
+      <p class="sub">افتح <b class="num" style="color:#fff">al-daftar.com/pc</b> في المتصفّح، وامسح الرمز بهاتفك فيُفتح على حسابك. الدفتر نفسه والمخزون نفسه، بشاشة أكبر.</p>
+      <p style="margin-top:26px"><a class="btn btn-white" href="pc/"><svg class="i"><use href="#i-pc"/></svg>الدخول من الحاسوب</a></p>
+    </div>
+    <div class="pcstage" id="pcstage"><div class="pcpin"><span class="pcglow"></span>
+    <div class="laptop" id="laptop">
+      <div class="lid"><div class="scr">
+        <div class="bar"><i></i><i></i><i></i><b>al-daftar.com/pc</b></div>
+        <img loading="lazy" src="images/v2/pc-sale.png" width="1700" height="955" alt="شاشة البيع على الحاسوب: فاتورة فيها أربعة أصناف، والمجموع، واختصارات لوحة المفاتيح">
+      </div></div>
+      <div class="base"></div>
+    </div>
+    </div></div>
+    <div class="pcpoints">
+      <div class="gcard rv"><span class="t violet"><svg class="i"><use href="#i-scan"/></svg></span><h3>قارئ الباركود يضيف القطعة فوراً</h3><p>أيّ قارئ يوصَل بالحاسوب يعمل كما هو.</p></div>
+      <div class="gcard rv" style="--d:.06s"><span class="t blue"><svg class="i"><use href="#i-key"/></svg></span><h3>البيع كلّه من لوحة المفاتيح</h3><p><span class="kbd">F2</span> الكمّيّة · <span class="kbd">F8</span> كشف السعر · <span class="kbd">Enter</span> الدفع</p></div>
+      <div class="gcard rv" style="--d:.12s"><span class="t amber"><svg class="i"><use href="#i-wifi"/></svg></span><h3>يستمرّ البيع إذا انقطع الإنترنت</h3><p>تُحفظ الفواتير على الحاسوب وتُرسل وحدها حين يعود.</p></div>
+      <div class="gcard rv" style="--d:.18s"><span class="t green"><svg class="i"><use href="#i-qr"/></svg></span><h3>دخول بمسح رمز، بلا كلمة مرور</h3><p>من الهاتف: الإعدادات ← الحساب والأمان ← الدخول على الحاسوب.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ كيف يعمل ══════════ -->
+<section id="how">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">كيف تبدأ؟</span>
+      <h2>مساران بسيطان: واحد للمتجر وواحد للزبون</h2>
+    </div>
+    <div class="tracks">
+      <div class="track rv">
+        <h3><span class="t blue" style="width:50px;height:50px;border-radius:15px;display:grid;place-items:center"><svg class="i"><use href="#i-shop"/></svg></span>للمتجر</h3>
+        <ol>
+          <li><div><b>حمّل التطبيق وأنشئ حسابك</b>بالبريد أو بحساب Google، واختر «دفتر للمتاجر». يبدأ شهرك المجانيّ من لحظتها.</div></li>
+          <li><div><b>أضف زبائنك</b>بالاسم، ورقم الهاتف إن أردت.</div></li>
+          <li><div><b>سجّل الديون والدفعات</b>وأرسل لكلّ زبون رابط حسابه، وكشف حساب PDF آخر الشهر.</div></li>
+        </ol>
+      </div>
+      <div class="track c rv" style="--d:.08s">
+        <h3><span class="t green" style="width:50px;height:50px;border-radius:15px;display:grid;place-items:center"><svg class="i"><use href="#i-user"/></svg></span>للزبون</h3>
+        <ol>
+          <li><div><b>افتح الرابط الذي أرسله المتجر</b>فترى حسابك في المتصفّح، بلا تطبيق ولا تسجيل.</div></li>
+          <li><div><b>وإن أردت الإشعارات، حمّل التطبيق</b>واختر «دفتر للزبائن». حسابك مجانيّ دائماً.</div></li>
+          <li><div><b>اربط حسابك بالمتجر</b>بالرمز الذي يعطيك إيّاه، فيصلك كلّ دين ودفعة، وترى كلّ متاجرك في مكان واحد.</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ الأسعار ══════════ -->
+<section id="pricing" class="soft">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">الخطط والأسعار</span>
+      <h2>شهر كامل مجاناً، ثمّ خطّتان واضحتان</h2>
+      <p class="sub">كلّ متجر جديد يبدأ بشهرٍ على خطة Pro بكلّ ما فيها. لا بطاقة، ولا التزام.</p>
+      <div class="switch" role="group" aria-label="مدّة الاشتراك">
+        <button type="button" data-period="m" aria-pressed="true">شهريّ</button>
+        <button type="button" data-period="y" aria-pressed="false">سنويّ<small>شهران مجاناً</small></button>
+      </div>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>الشهر الأوّل</h3>
+        <p class="for">لتجرّب الدفتر مع زبائنك الحقيقيّين.</p>
+        <div class="price"><strong class="num">$0</strong><span>ثلاثون يوماً</span></div>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>كلّ ما في خطة Pro</b> شهراً كاملاً</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>بلا بطاقة ولا دفع مسبق</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>بعد الشهر: دفترك محفوظ وتراه دائماً، وزبائنك يرون حساباتهم. تسجيل عمليّات جديدة يحتاج إلى اشتراك.</span></li>
+        </ul>
+        <a class="btn btn-line" data-apk href="#download">ابدأ شهرك المجانيّ</a>
+      </div>
+      <div class="plan rv" style="--d:.08s">
+        <h3>Pro</h3>
+        <p class="for">دفتر الديون كاملاً، لمتجرٍ يبيع بالدَّين.</p>
+        <div class="price"><strong class="num" data-m="$5" data-y="$50">$5</strong><span data-m="في الشهر" data-y="في السنة">في الشهر</span></div>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>زبائن وديون ودفعات بلا حدّ</b></span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>رابط الحساب للزبون، وإشعارات فوريّة</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>كلّ العملات، والتعامل بالدولار</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>كشف حساب PDF بشعار متجرك</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>نسخ احتياطيّ تلقائيّ</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>إحصاءات ومقارنات شهريّة</span></li>
+        </ul>
+        <a class="btn btn-blue" data-wa href="#contact">اشترك في Pro</a>
+      </div>
+      <div class="plan best rv" style="--d:.16s">
+        <span class="tagb">للمتجر الذي يبيع بضاعة</span>
+        <h3>Business</h3>
+        <p class="for">الدفتر، ومعه محاسبة المتجر كلّها.</p>
+        <div class="price"><strong class="num" data-m="$10" data-y="$100">$10</strong><span data-m="في الشهر" data-y="في السنة">في الشهر</span></div>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>كلّ ما في Pro</b></span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>بيع بالباركود</b> وفواتير</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>مخزون، وبضاعة وموزّعون</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>صندوق، ومصاريف، وأرباح</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>موظّفون بصلاحيّات</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>نقطة بيع على الحاسوب</b></span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>تصدير Excel</span></li>
+        </ul>
+        <a class="btn btn-white" data-wa href="#contact">اشترك في Business</a>
+      </div>
+    </div>
+    <p class="fine" style="text-align:center">الأسعار بالدولار الأمريكيّ. يُفعَّل الاشتراك بالتواصل معنا على واتساب أو تيليغرام، ويستمرّ حتى نهاية المدّة المدفوعة. حساب الزبون مجانيّ دائماً.</p>
+  </div>
+</section>
+
+<!-- ══════════ الأمان ══════════ -->
+<section id="security">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">الأمان والخصوصيّة</span>
+      <h2>دفترك أمانة عندنا</h2>
+    </div>
+    <div class="safe">
+      <div class="card rv"><span class="t blue"><svg class="i"><use href="#i-shield"/></svg></span><h3>لا نبيع بياناتك ولا نشاركها</h3><p>لا إعلانات، ولا طرف ثالث يقرأ دفترك.</p></div>
+      <div class="card rv" style="--d:.06s"><span class="t green"><svg class="i"><use href="#i-lock"/></svg></span><h3>كلّ متجر يرى دفتره وحده</h3><p>الحماية على مستوى قاعدة البيانات، والاتّصال مشفّر.</p></div>
+      <div class="card rv" style="--d:.12s"><span class="t rose"><svg class="i"><use href="#i-trash"/></svg></span><h3>تحذف حسابك متى شئت</h3><p>من التطبيق أو من <a href="delete-account.html" style="color:var(--blue-d);font-weight:700">صفحة حذف الحساب</a>، حذفاً نهائيّاً.</p></div>
+    </div>
+    <p class="fine" style="text-align:center">التفاصيل في <a href="privacy.html" style="color:var(--blue-d);font-weight:700">سياسة الخصوصيّة</a> و<a href="terms.html" style="color:var(--blue-d);font-weight:700">شروط الاستخدام</a>.</p>
+  </div>
+</section>
+
+<!-- ══════════ الأسئلة ══════════ -->
+<section id="faq" class="soft">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">الأسئلة الشائعة</span>
+      <h2>قبل أن تحمّله</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>هل التطبيق مجانيّ؟</summary><p>الشهر الأوّل مجانيّ على خطة Pro بكلّ ما فيها، بلا بطاقة. بعده تختار Pro بخمسة دولارات في الشهر، أو Business بعشرة. وحساب الزبون مجانيّ دائماً.</p></details>
+      <details><summary>ماذا يحدث إن انتهى الشهر ولم أشترك؟</summary><p>لا يُحذف شيء. يبقى دفترك كلّه أمامك تقرؤه وتصدّره، ويبقى زبائنك يرون حساباتهم. الذي يتوقّف هو تسجيل عمليّات جديدة، حتى تشترك.</p></details>
+      <details><summary>هل يحتاج زبوني إلى تحميل التطبيق؟</summary><p>لا. ترسل له رابط حسابه بالواتساب فيفتحه في المتصفّح. وإن أراد أن يصله إشعار عند كلّ دين ودفعة، حمّل التطبيق وربط حسابه بمتجرك.</p></details>
+      <details><summary>هل يعمل بلا إنترنت؟</summary><p>نعم. تفتح الدفتر وتسجّل، وما سجّلته يُرسَل وحده حين يعود الاتّصال. ونقطة البيع على الحاسوب تستمرّ كذلك إذا انقطع الإنترنت.</p></details>
+      <details><summary>هل أحتاج إلى جهاز خاصّ للباركود؟</summary><p>لا. كاميرا الهاتف تقرأ الباركود. وعلى الحاسوب يعمل أيّ قارئ باركود يوصَل به.</p></details>
+      <details><summary>كيف أستعمل الدفتر على الحاسوب؟</summary><p>اضغط «الدخول من الحاسوب» في أعلى هذه الصفحة، أو افتح al-daftar.com/pc. يظهر رمز تمسحه من التطبيق على هاتفك، فيُفتح الحاسوب على حسابك. يحتاج إلى خطة Business.</p></details>
+      <details><summary>كيف أدفع الاشتراك؟</summary><p>تتواصل معنا على واتساب أو تيليغرام، فنفعّل خطّتك. الأسعار بالدولار، والسنة بثمن عشرة أشهر.</p></details>
+      <details><summary>كيف تصلني التحديثات؟</summary><p>يخبرك التطبيق حين تصدر نسخة جديدة وينزّلها من داخله. ونقطة البيع على الحاسوب تحدّث نفسها.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ التنزيل ══════════ -->
+<section id="download">
+  <div class="wrap">
+    <div class="get rv">
+      <div>
+        <h2>حمّل الدفتر وابدأ اليوم</h2>
+        <p>التطبيق لهواتف أندرويد، ويُحمَّل من موقعنا مباشرةً. بعد التثبيت يحدّث نفسه من داخله كلّما صدرت نسخة.</p>
+        <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-white" data-apk href="#download"><svg class="i"><use href="#i-down"/></svg>تحميل التطبيق (APK)</a><a class="btn btn-glass" href="pc/"><svg class="i"><use href="#i-pc"/></svg>الدخول من الحاسوب</a></p>
+        <p class="meta">الإصدار <span class="num">2.0.0</span> · نحو <span class="num">67</span> ميغابايت · أندرويد <span class="num">7</span> فما فوق</p>
+      </div>
+      <ol>
+        <li><div><b>اضغط «تحميل التطبيق»</b>ينزل ملفّ اسمه <bdi class="num" dir="ltr" style="white-space:nowrap">daftar-latest.apk</bdi>.</div></li>
+        <li><div><b>افتح الملفّ واسمح بالتثبيت</b>قد يسألك الهاتف: «السماح بالتثبيت من هذا المصدر؟» فوافق مرّة واحدة.</div></li>
+        <li><div><b>أنشئ حسابك وأضف أوّل زبون</b>يبدأ شهرك المجانيّ من لحظتها.</div></li>
+      </ol>
+    </div>
+    <p class="fine" style="text-align:center">عندك آيفون؟ التطبيق لأندرويد حالياً. زبائن آيفون يرون حساباتهم من الرابط في المتصفّح كما هي.</p>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><span class="mark"><svg><use href="#book"/></svg></span>تطبيق الدفتر</a>
+      <p style="margin-top:14px;max-width:26em">دفتر ديون للمتاجر وزبائنها، ومعه محاسبة المتجر على الهاتف والحاسوب.</p>
+    </div>
+    <div class="cols">
+      <div><h4>تواصل معنا</h4><ul>
+        <li><a data-wa href="#">واتساب</a></li>
+        <li><a data-tg href="#">قناة تيليغرام</a></li>
+        <li><a data-mail href="#">البريد الإلكترونيّ</a></li>
+      </ul></div>
+      <div><h4>الدفتر</h4><ul>
+        <li><a data-apk href="#download">تحميل التطبيق</a></li>
+        <li><a href="pc/">الدخول من الحاسوب</a></li>
+        <li><a href="#pricing">الأسعار</a></li>
+      </ul></div>
+      <div><h4>قانونيّ</h4><ul>
+        <li><a href="privacy.html">سياسة الخصوصيّة</a></li>
+        <li><a href="terms.html">شروط الاستخدام</a></li>
+        <li><a href="delete-account.html">حذف الحساب</a></li>
+      </ul></div>
+    </div>
+    <div class="end"><span>© <span class="num">2026</span> تطبيق الدفتر — جميع الحقوق محفوظة</span><span class="num">al-daftar.com</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ══ إعدادات الموقع: عدّل هذه القيم فقط ═══════════════════════════════
+  // ملفّ التطبيق في GitHub Releases لا في المستودع. و latest تشير دائماً
+  // إلى آخر إصدار، فلا يُعدَّل هذا السطر مع كلّ نسخة.
+  var CONFIG = {
+    apk:      'https://github.com/aldaftar-app/aldaftar-app.github.io/releases/latest/download/daftar-latest.apk',
+    telegram: 'https://t.me/aldaftarapp',
+    whatsapp: 'https://wa.me/963994398849',
+    email:    'ahmed.shuaib.tr@gmail.com'
+  };
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  // روابط قديمة: /#privacy و /#terms كانتا داخل هذه الصفحة.
+  if (location.hash === '#privacy') { location.replace('privacy.html'); return; }
+  if (location.hash === '#terms')   { location.replace('terms.html');   return; }
+
+  each('a[data-apk]', function (a) { a.href = CONFIG.apk; a.setAttribute('download', ''); });
+  each('a[data-wa]',  function (a) { a.href = CONFIG.whatsapp; a.target = '_blank'; a.rel = 'noopener'; });
+  each('a[data-tg]',  function (a) { a.href = CONFIG.telegram; a.target = '_blank'; a.rel = 'noopener'; });
+  each('a[data-mail]', function (a) { a.href = 'mailto:' + CONFIG.email; });
+
+  // قائمة الهاتف
+  var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
     });
-    document.querySelectorAll('a[href="WHATSAPP_URL"]').forEach(function(a){ a.href = CONFIG.whatsapp; a.target="_blank"; a.rel="noopener"; });
-    document.querySelectorAll('a[href^="downloads/"]').forEach(function(a){ a.href = CONFIG.apk; a.setAttribute('download',''); });
-    document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){ a.href = "mailto:" + CONFIG.email; });
+    each('#menu a', function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }); });
+  }
+
+  // شهريّ / سنويّ
+  each('.switch button', function (b) {
+    b.addEventListener('click', function () {
+      var p = b.getAttribute('data-period');
+      each('.switch button', function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      each('[data-m]', function (el) { el.textContent = el.getAttribute('data-' + p); });
+    });
   });
 
-  // ── التنقل بين الصفحات (رئيسية / خصوصية / شروط) ──────────────
-  function showPage(name) {
-    ['home','privacy','terms'].forEach(function (p) {
-      var el = document.getElementById('page-' + p);
-      if (el) el.hidden = (p !== name);
-    });
-    closeMenu();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    history.replaceState(null, '', name === 'home' ? '#top' : '#' + name);
-  }
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
 
-  // ── قائمة الموبايل ────────────────────────────────────────────
-  function toggleMenu() { var m = document.getElementById('mobileMenu'); if (m) m.hidden = !m.hidden; }
-  function closeMenu()  { var m = document.getElementById('mobileMenu'); if (m) m.hidden = true; }
-
-  // ── الأسئلة الشائعة ───────────────────────────────────────────
-  function toggleFaq(i) {
-    var a = document.getElementById('faq' + i);
-    if (!a) return;
-    a.hidden = !a.hidden;
-    var btn = a.previousElementSibling;
-    if (btn) { var s = btn.querySelector('span'); if (s) s.textContent = a.hidden ? '+' : '−'; }
-  }
-
-  // ── مبدّل الأسعار (شهري / سنوي) ───────────────────────────────
-  // ⚠️ هذه الأرقام يجب أن تُطابق `PlanService.pricing` في التطبيق.
-  //    تاجرٌ يقرأ سعراً هنا ويجد غيره في التطبيق يشكّ في الاثنين.
-  //    والسنويّ عشرة أضعاف الشهريّ: «ادفع عشر شهور وخذ سنة».
-  function setBilling(yearly) {
-    document.getElementById('proPrice').textContent = yearly ? '$50' : '$5';
-    document.getElementById('bizPrice').textContent = yearly ? '$100' : '$10';
-    document.querySelectorAll('.perLabel').forEach(function (e) { e.textContent = yearly ? '/سنة' : '/شهر'; });
-    var m = document.getElementById('btnMonthly'), y = document.getElementById('btnYearly');
-    if (m && y) {
-      m.style.background = yearly ? 'transparent' : '#2563EB';
-      m.style.color      = yearly ? '#475569'    : '#fff';
-      y.style.background = yearly ? '#2563EB'    : 'transparent';
-      y.style.color      = yearly ? '#fff'       : '#475569';
-    }
-  }
-
-  // ── نموذج التواصل ─────────────────────────────────────────────
-  function submitForm(e) {
-    e.preventDefault();
-    var s = document.getElementById('formSent');
-    if (s) s.hidden = false;
-    return false;
-  }
-
-  // ── حركات الظهور عند التمرير (تعوّض عن محرّك Design) ───────────
-  document.addEventListener('DOMContentLoaded', function () {
-    var targets = [];
-    document.querySelectorAll('[data-reveal]').forEach(function (el) { targets.push(el); });
-    document.querySelectorAll('[data-reveal-group]').forEach(function (g) {
-      Array.prototype.forEach.call(g.children, function (c) { targets.push(c); });
-    });
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach(function (t) { t.classList.add('revealed'); });
-      return;
-    }
+  // الظهور عند التمرير
+  if (!hasIO || calm) {
+    each('.rv, .laptop', function (el) { el.classList.add('in'); });
+  } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          var el = e.target;
-          var parent = el.parentElement;
-          var delay = 0;
-          if (parent && parent.hasAttribute('data-reveal-group')) {
-            delay = Array.prototype.indexOf.call(parent.children, el) * 70;
-          }
-          setTimeout(function () { el.classList.add('revealed'); }, delay);
-          io.unobserve(el);
-        }
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    targets.forEach(function (t) { io.observe(t); });
-  });
-
-  // فتح الصفحة الصحيحة عند وجود #privacy أو #terms في الرابط
-  if (location.hash === '#privacy' || location.hash === '#terms') {
-    document.addEventListener('DOMContentLoaded', function(){ showPage(location.hash.slice(1)); });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+    each('.rv', function (el) { io.observe(el); });
   }
-</script>
 
+  // جولة التطبيق: الخطوة التي في وسط الشاشة تحدّد شاشة الهاتف
+  var story = document.getElementById('tour');
+  if (story && hasIO) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var n = Number(e.target.getAttribute('data-step'));
+        story.setAttribute('data-step', String(n));
+        each('#tour .panel', function (p) { p.classList.toggle('on', p === e.target); });
+        each('#tour .shots img', function (im, i) { im.classList.toggle('on', i + 1 === n); im.classList.toggle('past', i + 1 < n); });
+        each('#tour .acc', function (a) { a.classList.toggle('on', Number(a.getAttribute('data-for')) === n); });
+      });
+    }, { rootMargin: '-48% 0px -48% 0px', threshold: 0 });
+    each('#tour .panel', function (p) { so.observe(p); });
+  } else {
+    each('#tour .panel', function (p) { p.classList.add('on'); });
+  }
+
+  // حركة مربوطة بالتمرير: قوس الواجهة يبتعد، وغطاء اللابتوب يُفتح بمقدار النزول
+  var stage = document.getElementById('stage'), hero = document.getElementById('hero'), laptop = document.getElementById('laptop');
+  var pcs = document.getElementById('pcstage'), pin = document.querySelector('#tour .pin');
+  var px = 0, py = 0, ticking = false, pinned = false;
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 900px) and (min-height: 560px)') : null;
+  function mode() {
+    pinned = !!(pcs && wide && wide.matches);
+    if (pcs) pcs.classList.toggle('scrub', pinned);
+  }
+  function frame() {
+    ticking = false;
+    var vh = window.innerHeight || 800;
+    if (stage && hero) {
+      var hr = hero.getBoundingClientRect();
+      var hp = Math.min(1, Math.max(0, -hr.top / Math.max(1, hr.height)));
+      stage.style.setProperty('--ty', (hp * 110).toFixed(1) + 'px');
+      stage.style.setProperty('--ax', (hp * 14 + py).toFixed(2) + 'deg');
+      stage.style.setProperty('--ay', px.toFixed(2) + 'deg');
+    }
+    // اللابتوب: يدخل مغلقاً، يثبت في وسط الشاشة، ثمّ يُفتح بمقدار النزول وتُضيء شاشته
+    if (laptop && pcs) {
+      var t;
+      if (pinned) {
+        var r = pcs.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, (72 - r.top) / Math.max(1, r.height - (vh - 72))));
+        t = Math.min(1, Math.max(0, (p - 0.05) / 0.68));
+      } else {
+        // بلا تثبيت: يبدأ الفتح حين يصير اللابتوب كلّه داخل الشاشة، وينتهي قرب وسطها
+        var b = pcs.getBoundingClientRect();
+        var from = vh - 30 - b.height, to = vh * 0.42 - b.height / 2;
+        if (from - to < 140) { from = vh * 0.72; to = vh * 0.16; }
+        t = Math.min(1, Math.max(0, (from - b.top) / (from - to)));
+      }
+      var e = 1 - Math.pow(1 - t, 3);
+      laptop.style.setProperty('--lid', (-89 * (1 - e)).toFixed(2) + 'deg');
+      laptop.style.setProperty('--lt', (18 * (1 - e)).toFixed(2) + 'deg');
+      laptop.style.setProperty('--ls', (0.84 + 0.16 * e).toFixed(3));
+      laptop.style.setProperty('--ly', (26 * (1 - e)).toFixed(1) + 'px');
+      laptop.style.setProperty('--lo', Math.min(1, Math.max(0, 1 - (t - 0.45) / 0.4)).toFixed(2));
+      pcs.style.setProperty('--lg', (0.2 + 0.8 * e).toFixed(2));
+    }
+    // هاتف الجولة: ميل خفيف متّصل مع النزول، بلا قفزات
+    if (pin && story) {
+      var sr = story.getBoundingClientRect();
+      var sp = Math.min(1, Math.max(0, (vh * 0.5 - sr.top) / Math.max(1, sr.height)));
+      pin.style.setProperty('--py', ((sp - 0.5) * 9).toFixed(2) + 'deg');
+      pin.style.setProperty('--px', (Math.sin(sp * Math.PI * 4) * 1.6).toFixed(2) + 'deg');
+      pin.style.setProperty('--pf', (Math.sin(sp * Math.PI * 5) * 7).toFixed(1) + 'px');
+    }
+  }
+  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  if (!calm) {
+    mode();
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', function () { mode(); ask(); });
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (fine && hero) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        px = ((e.clientX - r.left) / r.width - 0.5) * 9;
+        py = -((e.clientY - r.top) / r.height - 0.5) * 5;
+        ask();
+      });
+      hero.addEventListener('pointerleave', function () { px = 0; py = 0; ask(); });
+    }
+    frame();
+  }
+})();
+</script>
 </body>
 </html>
