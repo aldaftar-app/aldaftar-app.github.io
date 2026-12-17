@@ -101,6 +101,16 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .gb{height:calc(var(--dw)*.066);background:var(--bot,#FFFFFF);display:grid;place-items:center}
 .gb::after{content:"";width:36%;height:calc(var(--dw)*.015);border-radius:99px;background:#0F172A;opacity:.85}
 .device.dark{--top:#1E293B;--sbc:#FFFFFF}
+/* شاشة البداية كما تظهر عند فتح التطبيق: أزرق وشعار الدفتر في الوسط */
+.device.sp .screen{background:linear-gradient(150deg,#2563EB 0%,#1E40AF 100%)}
+.device.sp .sb{background:transparent;color:#fff}
+.device.sp .gb{background:transparent}
+.device.sp .gb::after{background:#fff;opacity:.9}
+.splash{aspect-ratio:730/1480;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding-bottom:calc(var(--dw)*.12);
+  background:radial-gradient(closest-side at 50% 42%,rgba(147,197,253,.38),transparent 70%)}
+.splash img{width:40%;height:auto}
+.splash b{font-size:calc(var(--dw)*.118);font-weight:800;line-height:1.5;margin-top:calc(var(--dw)*.01)}
+.splash span{font-size:calc(var(--dw)*.04);color:rgba(255,255,255,.75);line-height:1.6}
 
 /* ══════════ الواجهة: نصّ في الوسط وقوس من خمسة هواتف ══════════ */
 .hero{position:relative;color:#fff;overflow:hidden;isolation:isolate;text-align:center;
@@ -147,9 +157,11 @@ h1 em{font-style:normal;color:#CFE4FF}
 .chip.c2{top:46%;right:50%;margin-right:calc(var(--adw)*.4);--dl:1.3s}
 .chip.c3{top:70%;left:50%;margin-left:calc(var(--adw)*.3);--dl:1.5s}
 @media (max-width:760px){
-  .arc{--adw:52vw;height:calc(var(--adw)*1.8)}
-  .slot.p2,.slot.n2{display:none}
-  .slot.p1{--x:.94}.slot.n1{--x:-.94}
+  .arc{--adw:28vw;height:calc(var(--adw)*1.98);perspective:1100px}
+  .slot.p1{--x:.9;--z:-60px}.slot.n1{--x:-.9;--z:-60px}
+  .slot.p2{--x:1.56;--y:.17;--z:-140px}.slot.n2{--x:-1.56;--y:.17;--z:-140px}
+  .arc .chip{display:none}
+  .slot .splash span{display:none}.slot .splash img{width:44%}.slot .splash b{font-size:calc(var(--dw)*.14)}
   .chip{font-size:12px;padding:8px 11px;border-radius:15px}.chip small{font-size:10.5px}.chip .dot{width:30px;height:30px;border-radius:10px}
   .chip.c1{margin-left:calc(var(--adw)*.1);top:13%}.chip.c2{margin-right:calc(var(--adw)*.12);top:44%}.chip.c3{margin-left:calc(var(--adw)*.06);top:72%}
 }
@@ -447,8 +459,7 @@ footer .end{border-top:1px solid #1E293B;padding-top:22px;font-size:14px;display
   .rail span svg{width:18px;height:18px}
   .rail b{font-size:13.5px}
   .rail small{display:none}
-  .arc{--adw:40vw;height:calc(var(--adw)*1.9);margin-top:24px}
-  .slot.p1{--x:.9;--z:-110px}.slot.n1{--x:-.9;--z:-110px}
+  .arc{margin-top:26px}
   .chip{font-size:11px;padding:6px 9px;border-radius:13px;gap:8px}.chip small{font-size:10px}.chip .dot{width:26px;height:26px;border-radius:9px}.chip .dot svg{width:15px;height:15px}
   .marq{padding:12px 0}.marq .tr{gap:30px}.marq span{font-size:14.5px;gap:8px}.marq span::before{width:6px;height:6px}
 
@@ -664,9 +675,9 @@ footer .end{border-top:1px solid #1E293B;padding-top:22px;font-size:14px;display
     <div class="stage" id="stage">
       <div class="slot n2"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-stock.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
       <div class="slot n1"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-sale.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
-      <div class="slot p0"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-today.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
+      <div class="slot p0"><div class="device sp"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><div class="splash"><img src="images/v2/logo-white.png" width="320" height="320" alt=""><b>الدفتر</b><span>دفترك ودفتر زبونك في مكان واحد</span></div><div class="gb"></div></div></div></div>
       <div class="slot p1"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-home.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
-      <div class="slot p2"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-accounts.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
+      <div class="slot p2"><div class="device"><div class="screen"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 62 14"><use href="#sbi"/></svg></div><img src="images/v2/app-today.png" width="730" height="1480" alt=""><div class="gb"></div></div></div></div>
       <div class="chip c1"><span class="dot" style="background:linear-gradient(145deg,#3B82F6,#1D4ED8)"><svg style="fill:#fff"><use href="#book"/></svg></span><span><small>مبيعات اليوم</small><strong class="num">2,530 ل.س</strong></span></div>
       <div class="chip c2"><span class="dot" style="background:linear-gradient(145deg,#60A5FA,#2563EB)"><svg class="i"><use href="#i-check"/></svg></span><span><small>إشعار إلى الزبون</small><strong>سُجّلت دفعة: <span class="num">$10</span></strong></span></div>
       <div class="chip c3"><span class="dot" style="background:linear-gradient(145deg,#1E3A8A,#0B1220)"><svg class="i"><use href="#i-scan"/></svg></span><span><small>بيع بالباركود</small><strong>فاتورة رقم <span class="num">1938</span></strong></span></div>
