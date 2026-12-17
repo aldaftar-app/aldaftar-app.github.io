@@ -1432,7 +1432,7 @@ const MOCK = (() => {
         devices_updated:31,devices_old:9,devices_unknown:4,devices_total:44};
       case 'admin_get_config': { const o={trial_days:30,trial_plan:'business',prices:{pro:{monthly:5,yearly:50},business:{monthly:10,yearly:100}},
         plan_features:{dollarMode:'free',pdfReports:'pro',autoBackup:'pro',bulkReminder:'pro',advancedStats:'pro',storeLogo:'pro',excelExport:'business',multiUser:'business'},
-        announcement:{enabled:false,text:'',level:'info',audience:'all'}, maintenance:{enabled:false,message:''}, contact:{telegram:'https://t.me/aldaftarapp',whatsapp:'',website:'https://aldaftar-app.github.io'}};
+        announcement:{enabled:false,text:'',level:'info',audience:'all'}, maintenance:{enabled:false,message:''}, contact:{telegram:'https://t.me/aldaftarapp',whatsapp:'',website:'https://al-daftar.com'}};
         return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{value:v,updated_at:new Date(now-4*day).toISOString()}])); }
       case 'admin_system_health': return {db_bytes:58.2*1024*1024, db_limit:500*1024*1024, latest_build:2, builds:{'1':9,'2':31,'?':4}, devices:44, devices_active_7d:29,
         notifications:612, notifications_unread:88, cloud_backups:17, cloud_backups_bytes:2.1*1024*1024, auth_users:43, balance_mismatch_merchants:0,

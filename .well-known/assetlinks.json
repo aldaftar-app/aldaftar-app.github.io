@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.daftrapp.daftr",
+      "sha256_cert_fingerprints": [
+        "56:32:F0:39:BE:D0:46:75:8F:01:5E:08:CA:B6:FA:9B:97:A4:2F:F8:A5:95:AF:46:AA:08:3B:A9:8A:83:19:13"
+      ]
+    }
+  }
+]

@@ -19,6 +19,7 @@
   // وحده: الصفحة لا تصل إلّا لدالّتَي link_page و link_page_open.
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwdWJndWVib2JqZHR1ZHd5b2t5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcwNTQyMDEsImV4cCI6MjA5MjYzMDIwMX0.N2tAcvB7IejOpCF8h1szM92mMvRErBMJ6oRXzvNxuAQ';
   var PKG = 'com.daftrapp.daftr';
+  var APP_LINK_HOST = 'aldaftar-app.github.io';
   var SECRET = /^[A-Za-z0-9_-]{22,64}$/;
   var FIRST_ROWS = 20;
   var REFRESH_AFTER_MS = 2 * 60 * 1000;
@@ -191,9 +192,14 @@
     if (android) {
       // بكبسة إنسان فقط. التطبيق وحده يستقبله (package)؛ وإن لم يكن مثبّتاً
       // أو كان قديماً بلا الميزة، يفتح المتصفّح صفحة التنزيل.
+      // العنوان داخل الـ intent هو العنوان الذي يعرفه التطبيق المثبَّت، لا عنوان
+      // الصفحة: النسخة 2.0.0 مسجَّلة على aldaftar-app.github.io وحده (AndroidManifest
+      // و kLinkHost)، والموقع انتقل إلى al-daftar.com في 17-12-2026. لو بُني من
+      // عنوان الصفحة لما وجد أندرويد مَن يستقبله ولذهب الزبون إلى صفحة التنزيل
+      // وتطبيقه مثبَّت. النسخ التالية تقبل العنوانين، فالقديم يصلح للجميع.
       var loc = window.location;
-      var data = loc.host + loc.pathname + '?k=' + view + (stamp ? '.' + stamp : '');
-      app.href = 'intent://' + data + '#Intent;scheme=' + loc.protocol.replace(':', '') +
+      var data = APP_LINK_HOST + '/h/?k=' + view + (stamp ? '.' + stamp : '');
+      app.href = 'intent://' + data + '#Intent;scheme=https' +
                  ';package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(loc.origin + '/#download') + ';end';
     }
     var wa = $('l-wa');
